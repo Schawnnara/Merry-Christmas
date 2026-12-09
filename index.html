@@ -28,16 +28,18 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background-color: #160204;
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* Main Card Stage Container - responsive mobile-first vertical card aesthetic */
+    /* Main Card Stage Container - responsive mobile, tablet & desktop vertical card aesthetic */
     #app-stage {
       position: relative;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       max-width: 500px;
       max-height: 920px;
       margin: 0 auto;
@@ -55,6 +57,7 @@
       }
       #app-stage {
         height: 94vh;
+        height: 94dvh;
         border-radius: 28px;
         border: 1px solid rgba(255, 255, 255, 0.1);
       }
@@ -156,7 +159,8 @@
       position: absolute;
       left: 11%;
       top: 56%;
-      z-index: 8;
+      z-index: 25;
+      pointer-events: auto;
       transition: opacity 0.4s ease, transform 0.5s ease;
     }
 
@@ -181,22 +185,24 @@
     /* Interactive Slide Track */
     #slider-track {
       margin-top: 18px;
-      width: 215px;
-      height: 48px;
+      width: 225px;
+      height: 50px;
       border-radius: 999px;
-      background: rgba(130, 24, 24, 0.08);
-      border: 1.5px solid rgba(130, 24, 24, 0.28);
+      background: rgba(130, 24, 24, 0.09);
+      border: 1.5px solid rgba(130, 24, 24, 0.32);
       position: relative;
       display: flex;
       align-items: center;
       padding: 4px;
       cursor: pointer;
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.06);
+      touch-action: none;
+      z-index: 30;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.06), 0 4px 12px rgba(130, 24, 24, 0.12);
     }
 
     #slider-thumb {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: linear-gradient(135deg, #961d1d 0%, #630f0f 100%);
       box-shadow: 0 3px 10px rgba(125, 23, 23, 0.45);
@@ -205,7 +211,7 @@
       justify-content: center;
       color: #fff;
       position: relative;
-      z-index: 2;
+      z-index: 32;
       touch-action: none;
       cursor: grab;
       transition: box-shadow 0.2s ease;
@@ -298,25 +304,27 @@
       100% { transform: translateY(-7px); }
     }
 
-    /* ================= SCENE 3: RIBBON TREE BUILDING UP ================= */
+    /* ================= SCENE 3: WATERCOLOR TREE & SHAKE TO DECORATE ================= */
     #scene-3 {
-      background: #eceef2;
+      background-color: #dbe5df;
+      background-image:
+        radial-gradient(rgba(95, 118, 108, 0.11) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 0),
+        linear-gradient(175deg, #e4ece7 0%, #d4e0d9 52%, #c6d4cc 100%);
+      background-size: 16px 16px, 23px 23px, 100% 100%;
+      background-position: 0 0, 8px 11px, 0 0;
       z-index: 20;
     }
 
-    /* Diagonal Studio Sunlight Beam & Shadow Backdrop */
-    .studio-lighting {
+    /* Subtle Cold-Press Watercolor Paper Grain */
+    .watercolor-paper-grain {
       position: absolute;
       inset: 0;
-      background: 
-        linear-gradient(132deg, 
-          rgba(218, 222, 230, 0.85) 0%, 
-          rgba(232, 235, 241, 0.6) 24%, 
-          rgba(255, 255, 255, 0.96) 27%, 
-          rgba(252, 252, 254, 0.94) 58%, 
-          rgba(216, 220, 229, 0.85) 62%, 
-          rgba(205, 210, 221, 0.95) 100%);
+      opacity: 0.34;
       pointer-events: none;
+      background-image: radial-gradient(rgba(62, 85, 74, 0.14) 0.75px, transparent 0.75px);
+      background-size: 9px 9px;
+      z-index: 1;
     }
 
     #tree-canvas {
@@ -325,30 +333,124 @@
       width: 100%;
       height: 100%;
       z-index: 3;
+      cursor: pointer;
+    }
+
+    /* Top Interactive Shake Prompt Pill */
+    .shake-prompt-banner {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 25;
+      background: rgba(255, 252, 246, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(158, 27, 36, 0.32);
+      box-shadow: 0 10px 26px rgba(32, 54, 44, 0.16);
+      border-radius: 999px;
+      padding: 9px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+      cursor: pointer;
+      min-width: 215px;
+    }
+
+    .shake-prompt-banner.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .shake-prompt-banner.wiggling {
+      animation: bannerWiggle 0.52s ease-in-out;
+    }
+
+    @keyframes bannerWiggle {
+      0%, 100% { transform: translateX(-50%) rotate(0deg) scale(1); }
+      20% { transform: translateX(-54%) rotate(-3deg) scale(1.04); }
+      40% { transform: translateX(-46%) rotate(3deg) scale(1.04); }
+      60% { transform: translateX(-52%) rotate(-2deg) scale(1.02); }
+      80% { transform: translateX(-48%) rotate(2deg) scale(1.02); }
+    }
+
+    .shake-prompt-main {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.28rem;
+      color: #7d141b;
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+
+    .shake-prompt-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #365245;
+      opacity: 0.85;
+    }
+
+    .shake-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(54, 82, 69, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .shake-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #b81d26 0%, #d99b26 100%);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .merry-christmas-title {
       position: absolute;
-      bottom: 6.5%;
+      bottom: 72px;
       left: 0;
       right: 0;
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
-      font-weight: 500;
-      font-size: clamp(2.15rem, 7.5vw, 2.85rem);
+      font-weight: 600;
+      font-size: clamp(2rem, 6.8vw, 2.65rem);
       line-height: 0.96;
-      color: #18181b;
+      color: #1e352b;
       letter-spacing: -0.01em;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1s ease, transform 1s ease;
       z-index: 6;
       pointer-events: none;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.65);
     }
 
-    .merry-christmas-title.visible {
+    .mc-line {
+      display: block;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .merry-christmas-title.visible .mc-line-1 {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .merry-christmas-title.visible .mc-line-2 {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.22s;
     }
 
     /* ================= SCENE 4: HEARTFELT LETTER NOTE CARD ================= */
@@ -420,22 +522,12 @@
 
     .letter-body {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
+      font-size: clamp(1.08rem, 3.9vw, 1.24rem);
       font-weight: 600;
-      line-height: 1.55;
+      line-height: 1.58;
       color: #2c1e1a;
-      outline: none;
       border-radius: 8px;
       padding: 4px;
-      transition: background 0.25s ease, box-shadow 0.25s ease;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    .letter-body[contenteditable="true"] {
-      background: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 0 0 1.5px rgba(139, 26, 26, 0.45);
-      cursor: text;
     }
 
     .letter-signoff {
@@ -446,6 +538,16 @@
       color: #78131b;
       text-align: right;
       padding-right: 48px;
+      line-height: 1.25;
+    }
+
+    .letter-signature-name {
+      display: block;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.85rem, 6.2vw, 2.25rem);
+      font-weight: 400;
+      color: #6b0f16;
+      margin-top: 2px;
     }
 
     /* Heart Wax Seal at Top Center */
@@ -510,12 +612,121 @@
     }
 
     .stage-pill-btn.dark-theme {
-      background: rgba(40, 10, 12, 0.08);
-      border-color: rgba(40, 10, 12, 0.2);
+      background: rgba(40, 10, 12, 0.1);
+      border-color: rgba(40, 10, 12, 0.24);
       color: #3a0c10;
     }
     .stage-pill-btn.dark-theme:hover {
-      background: rgba(40, 10, 12, 0.16);
+      background: rgba(40, 10, 12, 0.18);
+    }
+
+    /* Prominent Scene 3 Bottom Action Button */
+    .read-letter-cta {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: rgba(40, 10, 12, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(40, 10, 12, 0.28);
+      color: #2d090d;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(30, 53, 43, 0.14);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .read-letter-cta:hover {
+      background: rgba(40, 10, 12, 0.2);
+      transform: translateX(-50%) translateY(-2px);
+    }
+    .read-letter-cta.ready {
+      background: linear-gradient(135deg, #8f161e 0%, #630c12 100%);
+      border-color: rgba(243, 198, 119, 0.65);
+      color: #fff8f0;
+      box-shadow: 0 10px 24px rgba(115, 16, 24, 0.38);
+    }
+    .read-letter-cta.ready:hover {
+      background: linear-gradient(135deg, #a61b24 0%, #730e15 100%);
+      transform: translateX(-50%) translateY(-2px) scale(1.03);
+    }
+
+    /* Mobile/Touch Swipe Hints (Hidden on Desktop, Shown on Touch Devices) */
+    .swipe-hint {
+      display: none;
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff8f0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .swipe-hint.tree-theme {
+      background: rgba(255, 252, 246, 0.85);
+      border-color: rgba(40, 10, 12, 0.22);
+      color: #2d090d;
+      box-shadow: 0 6px 18px rgba(30, 53, 43, 0.14);
+    }
+
+    .swipe-hint.tree-theme.ready {
+      background: linear-gradient(135deg, #8f161e 0%, #630c12 100%);
+      border-color: rgba(243, 198, 119, 0.65);
+      color: #fff8f0;
+      box-shadow: 0 10px 24px rgba(115, 16, 24, 0.38);
+    }
+
+    .swipe-chevron {
+      display: inline-block;
+      animation: swipeBounce 1.4s ease-in-out infinite;
+    }
+
+    @keyframes swipeBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .desktop-nav-btn {
+        display: none !important;
+      }
+      .swipe-hint {
+        display: inline-flex;
+      }
+    }
+
+    body.is-touch-device .desktop-nav-btn {
+      display: none !important;
+    }
+
+    body.is-touch-device .swipe-hint {
+      display: inline-flex;
     }
 
     /* Scene 4 Footer Action Bar */
@@ -549,12 +760,6 @@
     .action-chip:hover {
       background: rgba(255, 245, 238, 0.24);
       transform: translateY(-1px);
-    }
-
-    .action-chip.active-edit {
-      background: #9e1b24;
-      border-color: #f3c677;
-      color: #fff;
     }
 
     /* Toast Notification */
@@ -767,7 +972,7 @@
             </svg>
           </div>
           <div class="slider-hint-arrows">
-            <span>Unwrap</span>
+            <span>Tap or Slide</span>
             <span class="arrow-anim">&rsaquo;&rsaquo;&rsaquo;</span>
           </div>
         </div>
@@ -836,19 +1041,42 @@
         </text>
       </svg>
 
-      <button class="stage-pill-btn" onclick="goToScene(3)">Next &rsaquo;</button>
+      <button class="stage-pill-btn desktop-nav-btn" onclick="goToScene(3)">Next &rsaquo;</button>
+      <div class="swipe-hint" aria-hidden="true">
+        <span class="swipe-chevron">&uarr;</span>
+        <span>Swipe up or left to continue</span>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SCENE 3: RIBBON CHRISTMAS TREE BUILDING UP FROM BOTTOM                -->
+    <!-- SCENE 3: WATERCOLOR CHRISTMAS TREE & SHAKE TO DECORATE                -->
     <!-- ===================================================================== -->
-    <section id="scene-3" class="scene" aria-label="3D Ribbon Christmas Tree">
-      <div class="studio-lighting"></div>
+    <section id="scene-3" class="scene" aria-label="Watercolor Christmas Tree">
+      <div class="watercolor-paper-grain"></div>
+
+      <!-- Top "Shake" Prompt Banner -->
+      <button id="shake-prompt-banner" class="shake-prompt-banner" type="button" onclick="handleManualShakeClick(event)" aria-label="Shake device or tap to decorate the Christmas tree">
+        <div class="shake-prompt-main">
+          <span id="shake-icon">🎄</span>
+          <span id="shake-title-text">Shake to decorate</span>
+        </div>
+        <div id="shake-sub-text" class="shake-prompt-sub">Shake phone, wiggle mouse, or tap</div>
+        <div class="shake-progress-track">
+          <div id="shake-progress-fill" class="shake-progress-fill"></div>
+        </div>
+      </button>
+
       <canvas id="tree-canvas"></canvas>
+
       <div id="merry-christmas-label" class="merry-christmas-title">
-        Merry<br/>Christmas
+        <span class="mc-line mc-line-1">Merry</span>
+        <span class="mc-line mc-line-2">Christmas</span>
       </div>
-      <button class="stage-pill-btn dark-theme" onclick="goToScene(4)">Read Note &rsaquo;</button>
+      <button id="read-letter-btn" class="read-letter-cta desktop-nav-btn" onclick="goToScene(4)">Read Your Letter &rarr;</button>
+      <div id="tree-swipe-hint" class="swipe-hint tree-theme" aria-hidden="true">
+        <span class="swipe-chevron">&uarr;</span>
+        <span id="tree-swipe-hint-text">Swipe up to read your letter</span>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -988,28 +1216,19 @@
         <div class="letter-content-layer">
           <div>
             <div class="letter-salutation">Merry Christmas,</div>
-            <div id="letter-text" class="letter-body" contenteditable="false" spellcheck="false">
-              As the holiday lights twinkle and the year draws to a close, I wanted to take a quiet moment to remind you just how deeply appreciated and loved you are.<br><br>
-              Thank you for filling my days with warmth, laughter, and the kind of memories that stay bright long after the snow melts. May this Christmas wrap you in peace, endless joy, and every little miracle your heart is hoping for.<br><br>
-              Here’s to cozy nights, bright beginnings, and a magical New Year ahead.
+            <div id="letter-text" class="letter-body">
+              Wishing you a season filled with warmth, joy, and peace. May your heart light with hope, and the coming year bring your dreams closer with good health, success, and happiness.
             </div>
           </div>
-          <div id="letter-signature" class="letter-signoff" contenteditable="false" spellcheck="false">
-            With all my love ♥
+          <div id="letter-signature" class="letter-signoff">
+            With love,
+            <span class="letter-signature-name">Schawnnara</span>
           </div>
         </div>
       </div>
 
-      <!-- Subtle Controls Below Card -->
+      <!-- Subtle Replay Control Below Card -->
       <div class="card-actions-bar">
-        <button id="edit-note-btn" class="action-chip" onclick="toggleEditNote()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-          </svg>
-          <span id="edit-btn-label">Write Your Note</span>
-        </button>
-
         <button class="action-chip" onclick="replayExperience()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="1 4 1 10 7 10"></polyline>
@@ -1124,63 +1343,132 @@
       showToast(isMuted ? 'Audio muted' : 'Holiday audio unmuted');
     }
 
-    // Iconic "It's Time!" High Whistle-Register Vocal Flourish (G5 -> B5 -> D6 -> G6!)
+    // Expressive Mariah Carey-inspired "It's Time!" Vocal Formant + Whistle-Register Crescendo
     function playItsTimeWhistle() {
       if (isMuted) return;
       ensureAudioContext();
       const now = audioCtx.currentTime;
 
-      // "It's" pickup note (D6) -> "Tiiiime!" soaring into whistle register (G6 -> A6 -> B6)
-      const osc = audioCtx.createOscillator();
-      const harmonic = audioCtx.createOscillator();
+      // 1. Resonant Vocal Formant Voice ("It's" [ɪ] -> "Tiiiime!" [aɪ] -> [i])
+      const vocalSaw = audioCtx.createOscillator();
+      const vocalTri = audioCtx.createOscillator();
+      vocalSaw.type = 'sawtooth';
+      vocalTri.type = 'triangle';
+
+      // Pitch contour: "It's" (G5 = 783.99Hz) -> "Time!" (B5 -> D6 -> G6 whistle transition)
+      vocalSaw.frequency.setValueAtTime(783.99, now);
+      vocalSaw.frequency.setValueAtTime(783.99, now + 0.24);
+      vocalSaw.frequency.exponentialRampToValueAtTime(1174.66, now + 0.36);
+      vocalSaw.frequency.exponentialRampToValueAtTime(1567.98, now + 0.62);
+
+      vocalTri.frequency.setValueAtTime(783.99, now);
+      vocalTri.frequency.setValueAtTime(783.99, now + 0.24);
+      vocalTri.frequency.exponentialRampToValueAtTime(1174.66, now + 0.36);
+      vocalTri.frequency.exponentialRampToValueAtTime(1567.98, now + 0.62);
+
+      // Dual formant bandpass filters shaping human vowel resonance
+      const f1 = audioCtx.createBiquadFilter();
+      const f2 = audioCtx.createBiquadFilter();
+      f1.type = 'bandpass';
+      f2.type = 'bandpass';
+      f1.Q.value = 5.5;
+      f2.Q.value = 7.0;
+
+      // Vowel morph: "It's" (F1=420, F2=2100) -> "Tiiiime" (F1=780, F2=1650 -> F1=360, F2=2450)
+      f1.frequency.setValueAtTime(420, now);
+      f1.frequency.setValueAtTime(780, now + 0.28);
+      f1.frequency.linearRampToValueAtTime(360, now + 0.85);
+
+      f2.frequency.setValueAtTime(2100, now);
+      f2.frequency.setValueAtTime(1650, now + 0.28);
+      f2.frequency.linearRampToValueAtTime(2450, now + 0.85);
+
+      const vocalEnv = audioCtx.createGain();
+      vocalEnv.gain.setValueAtTime(0.001, now);
+      vocalEnv.gain.linearRampToValueAtTime(0.24, now + 0.04);
+      vocalEnv.gain.exponentialRampToValueAtTime(0.03, now + 0.23); // crisp consonant gap for "t's"
+      vocalEnv.gain.linearRampToValueAtTime(0.32, now + 0.32);
+      vocalEnv.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+
+      // Crisp noise burst for the "t's" and "T-" consonants
+      const consLen = Math.floor(audioCtx.sampleRate * 0.06);
+      const consBuf = audioCtx.createBuffer(1, consLen, audioCtx.sampleRate);
+      const cData = consBuf.getChannelData(0);
+      for (let i = 0; i < consLen; i++) cData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (consLen * 0.35));
+      const consSrc = audioCtx.createBufferSource();
+      consSrc.buffer = consBuf;
+      const consHp = audioCtx.createBiquadFilter();
+      consHp.type = 'highpass';
+      consHp.frequency.value = 4200;
+      const consGain = audioCtx.createGain();
+      consGain.gain.setValueAtTime(0.14, now + 0.22);
+      consSrc.connect(consHp);
+      consHp.connect(consGain);
+      consGain.connect(masterGain);
+      consSrc.start(now + 0.22);
+
+      // 2. Signature Soaring Whistle-Register Note (G6 -> B6 -> D7!)
+      const whistleOsc = audioCtx.createOscillator();
+      const whistleSub = audioCtx.createOscillator();
       const vibrato = audioCtx.createOscillator();
       const vibratoGain = audioCtx.createGain();
-      const env = audioCtx.createGain();
+      const whistleEnv = audioCtx.createGain();
 
-      osc.type = 'sine';
-      harmonic.type = 'triangle';
+      whistleOsc.type = 'sine';
+      whistleSub.type = 'sine';
 
-      // "It's" (1174.66 Hz) -> swoop up to "Time!" (1567.98 Hz -> 1975.53 Hz whistle peak)
-      osc.frequency.setValueAtTime(1174.66, now);
-      osc.frequency.setValueAtTime(1174.66, now + 0.22);
-      osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.36);
-      osc.frequency.exponentialRampToValueAtTime(1975.53, now + 0.72);
-      osc.frequency.exponentialRampToValueAtTime(2349.32, now + 1.15);
+      whistleOsc.frequency.setValueAtTime(1567.98, now + 0.45);
+      whistleOsc.frequency.exponentialRampToValueAtTime(1975.53, now + 0.78);
+      whistleOsc.frequency.exponentialRampToValueAtTime(2349.32, now + 1.25);
 
-      harmonic.frequency.setValueAtTime(1174.66 * 0.5, now);
-      harmonic.frequency.setValueAtTime(1174.66 * 0.5, now + 0.22);
-      harmonic.frequency.exponentialRampToValueAtTime(1567.98 * 0.5, now + 0.36);
-      harmonic.frequency.exponentialRampToValueAtTime(1975.53 * 0.5, now + 0.72);
-      harmonic.frequency.exponentialRampToValueAtTime(2349.32 * 0.5, now + 1.15);
+      whistleSub.frequency.setValueAtTime(1567.98 * 0.5, now + 0.45);
+      whistleSub.frequency.exponentialRampToValueAtTime(1975.53 * 0.5, now + 0.78);
+      whistleSub.frequency.exponentialRampToValueAtTime(2349.32 * 0.5, now + 1.25);
 
-      // Expressive diva vibrato on the sustained high note
-      vibrato.frequency.setValueAtTime(6.2, now);
-      vibratoGain.gain.setValueAtTime(0, now);
-      vibratoGain.gain.linearRampToValueAtTime(26, now + 0.75);
+      vibrato.frequency.setValueAtTime(6.4, now);
+      vibratoGain.gain.setValueAtTime(0, now + 0.45);
+      vibratoGain.gain.linearRampToValueAtTime(32, now + 0.85);
       vibrato.connect(vibratoGain);
-      vibratoGain.connect(osc.frequency);
+      vibratoGain.connect(whistleOsc.frequency);
 
-      const harmGain = audioCtx.createGain();
-      harmGain.gain.value = 0.22;
+      const subGain = audioCtx.createGain();
+      subGain.gain.value = 0.25;
 
-      env.gain.setValueAtTime(0.001, now);
-      env.gain.linearRampToValueAtTime(0.24, now + 0.06);
-      env.gain.setValueAtTime(0.21, now + 0.25);
-      env.gain.linearRampToValueAtTime(0.32, now + 0.75);
-      env.gain.exponentialRampToValueAtTime(0.001, now + 2.35);
+      whistleEnv.gain.setValueAtTime(0.0001, now);
+      whistleEnv.gain.setValueAtTime(0.001, now + 0.44);
+      whistleEnv.gain.linearRampToValueAtTime(0.28, now + 0.72);
+      whistleEnv.gain.setValueAtTime(0.26, now + 1.45);
+      whistleEnv.gain.exponentialRampToValueAtTime(0.0008, now + 2.45);
 
-      osc.connect(env);
-      harmonic.connect(harmGain);
-      harmGain.connect(env);
-      env.connect(masterGain);
+      vocalSaw.connect(f1);
+      vocalSaw.connect(f2);
+      vocalTri.connect(f1);
+      f1.connect(vocalEnv);
+      f2.connect(vocalEnv);
+      vocalEnv.connect(masterGain);
 
-      osc.start(now);
-      harmonic.start(now);
+      whistleOsc.connect(whistleEnv);
+      whistleSub.connect(subGain);
+      subGain.connect(whistleEnv);
+      whistleEnv.connect(masterGain);
+
+      vocalSaw.start(now);
+      vocalTri.start(now);
+      whistleOsc.start(now + 0.44);
+      whistleSub.start(now + 0.44);
       vibrato.start(now);
 
-      osc.stop(now + 2.4);
-      harmonic.stop(now + 2.4);
-      vibrato.stop(now + 2.4);
+      vocalSaw.stop(now + 1.1);
+      vocalTri.stop(now + 1.1);
+      whistleOsc.stop(now + 2.5);
+      whistleSub.stop(now + 2.5);
+      vibrato.stop(now + 2.5);
+
+      // Shimmering harp glissando sparkle underneath the whistle
+      const shimmerFreqs = [783.99, 987.77, 1174.66, 1567.98, 1975.53, 2349.32];
+      shimmerFreqs.forEach((f, idx) => {
+        playBellTone(f, now + 0.55 + idx * 0.075, 1.1, 0.08);
+      });
     }
 
     // Celesta / Bell Chime Tone Generator
@@ -1425,151 +1713,162 @@
     }
 
     /* =========================================================================
-       SCENE 1: INTERACTIVE SLIDE-TO-UNWRAP RIBBON LOGIC
+       SCENE 1: INTERACTIVE UNWRAP SLIDER (DRAG, CLICK/TAP & KEYBOARD)
        ========================================================================= */
     const sliderTrack = document.getElementById('slider-track');
     const sliderThumb = document.getElementById('slider-thumb');
-    const bowContainer = document.getElementById('bow-container');
-    const ribbonV = document.getElementById('ribbon-v');
-    const ribbonH = document.getElementById('ribbon-h');
     const unwrapPrompt = document.getElementById('unwrap-prompt');
+    const bowContainer = document.getElementById('bow-container');
+    const ribbonH = document.getElementById('ribbon-h');
+    const ribbonV = document.getElementById('ribbon-v');
 
-    let isDragging = false;
-    let startX = 0;
-    let currentSlideX = 0;
+    let isDraggingSlider = false;
     let isUnwrapped = false;
+    let dragStartX = 0;
+    let startSlideX = 0;
+    let currentSlideX = 0;
+    let pointerMovedDistance = 0;
 
-    function getMaxSlide() {
-      return sliderTrack.clientWidth - sliderThumb.clientWidth - 8;
+    function getMaxSlideDistance() {
+      const trackWidth = sliderTrack.getBoundingClientRect().width || 225;
+      const thumbWidth = sliderThumb.getBoundingClientRect().width || 40;
+      return Math.max(120, trackWidth - thumbWidth - 10);
     }
 
-    function updateSlideVisuals(progress) {
-      // Subtle interactive feedback on bow and ribbons as user drags
-      const scale = 1 + progress * 0.08;
-      const rotate = progress * -12;
-      bowContainer.style.transform = `translate(-48%, -16%) scale(${scale}) rotate(${rotate}deg)`;
-      ribbonH.style.transform = `translateY(-50%) scaleY(${1 - progress * 0.25})`;
-      ribbonV.style.transform = `translateX(-50%) scaleX(${1 - progress * 0.25})`;
+    function applyUnwrapPreview(progress) {
+      // Subtle real-time visual feedback on the bow & ribbons as you drag
+      const bowScale = 1 + progress * 0.08;
+      const bowRot = progress * -6;
+      bowContainer.style.transform = `translate(-48%, -16%) scale(${bowScale}) rotate(${bowRot}deg)`;
     }
 
-    function triggerUnwrap() {
+    function triggerUnwrapSequence() {
       if (isUnwrapped) return;
       isUnwrapped = true;
+      isDraggingSlider = false;
 
-      // Unlock AudioContext silently on user gesture so it plays seamlessly in Scene 2
+      // Unlock Web Audio silently on this user gesture so Scene 2 plays automatically
       ensureAudioContext();
 
-      // Snap slider to end
-      sliderThumb.style.transition = 'transform 0.25s ease';
-      sliderThumb.style.transform = `translateX(${getMaxSlide()}px)`;
+      const maxSlide = getMaxSlideDistance();
+      currentSlideX = maxSlide;
+      sliderThumb.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+      sliderThumb.style.transform = `translateX(${maxSlide}px)`;
+      sliderTrack.setAttribute('aria-valuenow', '100');
 
-      // Fade out prompt
+      // Fade out prompt & untie bow/ribbons
       unwrapPrompt.style.opacity = '0';
-      unwrapPrompt.style.transform = 'translateY(12px)';
+      unwrapPrompt.style.transform = 'translateY(10px)';
 
-      // Untie and fly ribbons away silently
-      bowContainer.style.transform = 'translate(90%, -95%) scale(0.55) rotate(35deg)';
+      bowContainer.style.transition = 'transform 0.85s cubic-bezier(0.5, -0.15, 0.2, 1), opacity 0.6s ease';
+      bowContainer.style.transform = 'translate(-48%, -42%) scale(1.22) rotate(-14deg)';
       bowContainer.style.opacity = '0';
 
-      ribbonH.style.transform = 'translate(105%, -50%)';
-      ribbonH.style.opacity = '0';
+      setTimeout(() => {
+        ribbonH.style.transition = 'transform 0.95s cubic-bezier(0.6, -0.1, 0.3, 1), opacity 0.7s ease';
+        ribbonV.style.transition = 'transform 0.95s cubic-bezier(0.6, -0.1, 0.3, 1), opacity 0.7s ease';
+        ribbonH.style.transform = 'translateY(-50%) scaleX(0)';
+        ribbonV.style.transform = 'translateX(-50%) scaleY(0)';
+        ribbonH.style.opacity = '0';
+        ribbonV.style.opacity = '0';
+      }, 160);
 
-      ribbonV.style.transform = 'translate(-50%, -105%)';
-      ribbonV.style.opacity = '0';
-
-      // Part wrapping paper halves to reveal Scene 2, then start "It's Time!" audio as Scene 2 opens
+      // Part the left & right wrapping paper halves
       setTimeout(() => {
         scenes[1].classList.add('unwrapped');
-        scenes[2].classList.add('active');
-        startSnowfall();
-      }, 280);
+      }, 340);
 
+      // Transition smoothly into Scene 2 ("It's timeeeeeee" + Mariah Carey-inspired audio)
       setTimeout(() => {
-        scenes[1].classList.remove('active');
-        currentScene = 2;
-        startHolidaySoundtrack(true);
-        sceneTimer = setTimeout(() => {
-          if (currentScene === 2) goToScene(3);
-        }, 3800);
-      }, 1150);
+        if (currentScene === 1) {
+          goToScene(2);
+        }
+      }, 1050);
     }
 
-    function onDragStart(clientX) {
+    function handleSliderPointerDown(e) {
       if (isUnwrapped) return;
-      // Unlock Web Audio API on initial touch/mouse interaction without playing sound yet
+      // Unlock audio context immediately on first pointer interaction
       ensureAudioContext();
-      isDragging = true;
-      startX = clientX - currentSlideX;
+
+      isDraggingSlider = true;
+      pointerMovedDistance = 0;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      dragStartX = clientX;
+      startSlideX = currentSlideX;
+
       sliderThumb.style.transition = 'none';
-    }
+      bowContainer.style.transition = 'none';
 
-    function onDragMove(clientX) {
-      if (!isDragging || isUnwrapped) return;
-      const maxSlide = getMaxSlide();
-      let dx = clientX - startX;
-      dx = Math.max(0, Math.min(dx, maxSlide));
-      currentSlideX = dx;
-      sliderThumb.style.transform = `translateX(${dx}px)`;
-
-      const progress = dx / maxSlide;
-      sliderTrack.setAttribute('aria-valuenow', Math.round(progress * 100));
-      updateSlideVisuals(progress);
-
-      if (progress >= 0.78) {
-        isDragging = false;
-        triggerUnwrap();
+      if (e.pointerId !== undefined && sliderTrack.setPointerCapture) {
+        try { sliderTrack.setPointerCapture(e.pointerId); } catch (_) {}
       }
     }
 
-    function onDragEnd() {
-      if (!isDragging || isUnwrapped) return;
-      isDragging = false;
-      // Spring back if not slid far enough
-      sliderThumb.style.transition = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
-      sliderThumb.style.transform = 'translateX(0px)';
-      currentSlideX = 0;
-      updateSlideVisuals(0);
+    function handleSliderPointerMove(e) {
+      if (!isDraggingSlider || isUnwrapped) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const deltaX = clientX - dragStartX;
+      pointerMovedDistance = Math.max(pointerMovedDistance, Math.abs(deltaX));
+
+      const maxSlide = getMaxSlideDistance();
+      currentSlideX = Math.max(0, Math.min(maxSlide, startSlideX + deltaX));
+      const progress = currentSlideX / maxSlide;
+
+      sliderThumb.style.transform = `translateX(${currentSlideX}px)`;
+      sliderTrack.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+      applyUnwrapPreview(progress);
+
+      // Auto-trigger once dragged past 72%
+      if (progress >= 0.72) {
+        triggerUnwrapSequence();
+      }
     }
 
-    // Mouse Events
-    sliderThumb.addEventListener('mousedown', e => {
-      e.preventDefault();
-      onDragStart(e.clientX);
-    });
-    window.addEventListener('mousemove', e => onDragMove(e.clientX));
-    window.addEventListener('mouseup', onDragEnd);
+    function handleSliderPointerUp(e) {
+      if (!isDraggingSlider || isUnwrapped) return;
+      isDraggingSlider = false;
 
-    // Touch Events
-    sliderThumb.addEventListener('touchstart', e => {
-      onDragStart(e.touches[0].clientX);
-    }, { passive: true });
-    window.addEventListener('touchmove', e => {
-      if (isDragging) onDragMove(e.touches[0].clientX);
-    }, { passive: true });
-    window.addEventListener('touchend', onDragEnd);
+      const maxSlide = getMaxSlideDistance();
+      const progress = currentSlideX / maxSlide;
 
-    // Allow clicking anywhere on the slider track for easy accessibility
-    sliderTrack.addEventListener('click', () => {
-      if (!isUnwrapped && currentSlideX < 10) {
-        triggerUnwrap();
+      // If user tapped/clicked (moved < 8px) OR dragged past 42%, complete unwrap smoothly!
+      if (pointerMovedDistance < 8 || progress >= 0.42) {
+        triggerUnwrapSequence();
+      } else {
+        // Snap smoothly back to start
+        currentSlideX = 0;
+        sliderThumb.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+        sliderThumb.style.transform = 'translateX(0px)';
+        sliderTrack.setAttribute('aria-valuenow', '0');
+
+        bowContainer.style.transition = 'transform 0.35s ease';
+        bowContainer.style.transform = 'translate(-48%, -16%) scale(1) rotate(0deg)';
       }
-    });
+    }
 
-    sliderTrack.addEventListener('keydown', e => {
+    // Bind pointer, mouse, touch, and keyboard events so every device & browser works seamlessly
+    sliderTrack.addEventListener('pointerdown', handleSliderPointerDown);
+    window.addEventListener('pointermove', handleSliderPointerMove);
+    window.addEventListener('pointerup', handleSliderPointerUp);
+    window.addEventListener('pointercancel', handleSliderPointerUp);
+
+    sliderTrack.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
         e.preventDefault();
-        triggerUnwrap();
+        triggerUnwrapSequence();
       }
     });
 
     /* =========================================================================
-       SCENE 2: GENTLE FALLING SNOW PARTICLES
+       SCENE 2: GENTLE FALLING SNOWFLAKES ANIMATION
        ========================================================================= */
     const snowCanvas = document.getElementById('snow-canvas');
     const snowCtx = snowCanvas.getContext('2d');
     let snowflakes = [];
 
     function initSnowflakes() {
+      if (!snowCanvas) return;
       const rect = snowCanvas.parentElement.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       snowCanvas.width = rect.width * dpr;
@@ -1581,43 +1880,47 @@
         snowflakes.push({
           x: Math.random() * rect.width,
           y: Math.random() * rect.height,
-          r: Math.random() * 2.6 + 1,
-          speedY: Math.random() * 1.1 + 0.45,
-          drift: Math.random() * 0.6 - 0.3,
-          alpha: Math.random() * 0.55 + 0.25
+          r: Math.random() * 2.8 + 1.1,
+          vy: Math.random() * 1.1 + 0.45,
+          vx: (Math.random() - 0.5) * 0.45,
+          alpha: Math.random() * 0.55 + 0.25,
+          phase: Math.random() * Math.PI * 2
         });
       }
     }
 
     function startSnowfall() {
+      stopSnowfall();
       initSnowflakes();
-      if (snowAnimId) cancelAnimationFrame(snowAnimId);
 
-      function renderSnow() {
+      function renderSnow(now) {
         const w = snowCanvas.clientWidth;
         const h = snowCanvas.clientHeight;
         snowCtx.clearRect(0, 0, w, h);
 
-        snowflakes.forEach(f => {
-          f.y += f.speedY;
-          f.x += f.drift + Math.sin(f.y * 0.02) * 0.3;
+        snowflakes.forEach(fl => {
+          fl.y += fl.vy;
+          fl.x += fl.vx + Math.sin(now * 0.0012 + fl.phase) * 0.35;
 
-          if (f.y > h + 5) {
-            f.y = -5;
-            f.x = Math.random() * w;
+          if (fl.y > h + 8) {
+            fl.y = -8;
+            fl.x = Math.random() * w;
           }
-          if (f.x > w + 5) f.x = -5;
-          if (f.x < -5) f.x = w + 5;
+          if (fl.x < -8) fl.x = w + 8;
+          if (fl.x > w + 8) fl.x = -8;
 
           snowCtx.beginPath();
-          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          snowCtx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = `rgba(255, 255, 255, ${fl.alpha})`;
           snowCtx.fill();
         });
 
-        snowAnimId = requestAnimationFrame(renderSnow);
+        if (currentScene === 2) {
+          snowAnimId = requestAnimationFrame(renderSnow);
+        }
       }
-      renderSnow();
+
+      snowAnimId = requestAnimationFrame(renderSnow);
     }
 
     function stopSnowfall() {
@@ -1628,162 +1931,470 @@
     }
 
     /* =========================================================================
-       SCENE 3: 3D RED SATIN RIBBON CHRISTMAS TREE (BOTTOM-TO-TOP ANIMATION)
+       SCENE 3: HAND-PAINTED WATERCOLOR CHRISTMAS TREE & SHAKE TO DECORATE
        ========================================================================= */
     const treeCanvas = document.getElementById('tree-canvas');
     const treeCtx = treeCanvas.getContext('2d');
     const merryLabel = document.getElementById('merry-christmas-label');
+    const shakeBanner = document.getElementById('shake-prompt-banner');
+    const shakeTitleText = document.getElementById('shake-title-text');
+    const shakeSubText = document.getElementById('shake-sub-text');
+    const shakeProgressFill = document.getElementById('shake-progress-fill');
+    const readLetterBtn = document.getElementById('read-letter-btn');
+    const treeSwipeHint = document.getElementById('tree-swipe-hint');
+    const treeSwipeHintText = document.getElementById('tree-swipe-hint-text');
 
-    function buildRibbonPathPoints(cx, baseY, topY, maxHalfWidth) {
-      const pts = [];
-      const height = baseY - topY;
-
-      // 1. Bottom curled satin tail sweeping in from lower-right to base center
-      const tailSteps = 75;
-      for (let i = 0; i <= tailSteps; i++) {
-        const u = i / tailSteps; // 0 (tip) -> 1 (joins tree base)
-        const angle = -0.35 + u * 3.55;
-        const rx = maxHalfWidth * (0.85 - u * 0.42);
-        const ry = height * 0.11;
-        const x = cx + maxHalfWidth * 0.28 + Math.cos(angle) * rx;
-        const y = baseY + height * 0.065 + Math.sin(angle) * ry - u * (height * 0.075);
-        const width = (18 + u * 12);
-        pts.push({
-          x,
-          y,
-          z: Math.sin(angle),
-          width,
-          isTail: true,
-          tailT: u
-        });
-      }
-
-      // 2. Main conical spiral climbing upward from bottom (v=0) to star apex (v=1)
-      const turns = 4.65;
-      const spiralSteps = 440;
-      const startAngle = Math.PI * 0.12; // starts on right front
-
-      for (let i = 1; i <= spiralSteps; i++) {
-        const v = i / spiralSteps; // 0 = bottom, 1 = top apex
-        const theta = startAngle + v * turns * Math.PI * 2;
-
-        // Taper radius smoothly from wide base to pinpoint top
-        const radiusX = maxHalfWidth * Math.pow(1 - v, 0.94);
-        // Perspective vertical loop flattening (3D elliptical tilt)
-        const loopTilt = radiusX * 0.21;
-
-        const x = cx + Math.cos(theta) * radiusX;
-        const y = baseY - v * height + Math.sin(theta) * loopTilt;
-        const z = Math.sin(theta); // >0 is front-facing, <0 is back-facing
-
-        // Ribbon width tapers gently near the very top star
-        const ribbonWidth = 31 * (1 - v * 0.68) + 4;
-
-        pts.push({
-          x,
-          y,
-          z,
-          width: ribbonWidth,
-          isTail: false,
-          v
-        });
-      }
-
-      return pts;
+    const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (isTouchDevice) {
+      document.body.classList.add('is-touch-device');
     }
 
-    function drawStarTopper(ctx, x, y, progress) {
-      if (progress <= 0) return;
-      ctx.save();
-      ctx.translate(x, y);
+    let decorationProgress = 0; // 0 to 1
+    let treeSwayAngle = 0;
+    let treeSwayVelocity = 0;
+    let lastShakeTimestamp = 0;
+    let watercolorTreeData = null;
+    let motionListenerAttached = false;
+    let lastMousePos = null;
+    let lastMouseDirX = 0;
+    let mouseReversalCount = 0;
+    let mouseWiggleWindowStart = 0;
 
-      // Radiant golden sunbeams bursting outward
-      const rayAlpha = Math.min(1, progress) * 0.72;
-      const rayGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, 125 * progress);
-      rayGrad.addColorStop(0, `rgba(255, 248, 210, ${rayAlpha})`);
-      rayGrad.addColorStop(0.35, `rgba(255, 223, 128, ${rayAlpha * 0.45})`);
-      rayGrad.addColorStop(1, 'rgba(255, 223, 128, 0)');
+    // Seeded pseudo-random helper so watercolor foliage blobs stay consistent across frames
+    function createSeededRng(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
 
-      ctx.fillStyle = rayGrad;
-      ctx.beginPath();
-      ctx.arc(0, 0, 125 * progress, 0, Math.PI * 2);
-      ctx.fill();
+    function buildWatercolorTreeData(w, h) {
+      const rng = createSeededRng(12252026);
+      const cx = w * 0.5;
+      const baseY = h * 0.77;
+      const topY = h * 0.21;
+      const treeHeight = baseY - topY;
+      const maxHalfW = Math.min(w * 0.37, 168);
 
-      // Crisp directional light rays
-      ctx.save();
-      ctx.globalAlpha = rayAlpha * 0.65;
-      const rayCount = 16;
-      for (let i = 0; i < rayCount; i++) {
-        const ang = (i / rayCount) * Math.PI * 2;
-        const len = (i % 2 === 0 ? 115 : 72) * progress;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(Math.cos(ang - 0.03) * len, Math.sin(ang - 0.03) * len);
-        ctx.lineTo(Math.cos(ang + 0.03) * len, Math.sin(ang + 0.03) * len);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(255, 245, 195, 0.5)';
-        ctx.fill();
+      // 1. Watercolor foliage washes (ordered bottom-to-top so tree grows upward)
+      const foliageBlobs = [];
+      const watercolorGreens = [
+        { r: 30, g: 74, b: 56 },   // Deep pine shadow
+        { r: 44, g: 102, b: 78 },  // Rich evergreen
+        { r: 62, g: 125, b: 96 },  // Medium forest wash
+        { r: 85, g: 148, b: 118 }, // Soft sage-emerald
+        { r: 112, g: 168, b: 138 } // Translucent mint highlight
+      ];
+
+      const rowCount = 46;
+      for (let row = 0; row <= rowCount; row++) {
+        const v = row / rowCount; // 0 = bottom boughs, 1 = top spire
+        const y = baseY - v * treeHeight;
+        // Organic tiered evergreen silhouette with slight irregular bough flare
+        const tierWave = 1 + 0.11 * Math.sin(v * Math.PI * 11);
+        const halfSpan = maxHalfW * Math.pow(1 - v, 0.88) * tierWave + (1 - v) * 8;
+        const blobsInRow = Math.max(3, Math.round((1 - v) * 18 + 4));
+
+        for (let b = 0; b < blobsInRow; b++) {
+          const t = blobsInRow === 1 ? 0 : (b / (blobsInRow - 1)) * 2 - 1; // -1 to 1
+          const x = cx + t * halfSpan + (rng() - 0.5) * 18 * (1 - v * 0.5);
+          const by = y + (rng() - 0.5) * 14;
+          const baseRadius = (13 + rng() * 16) * (1 - v * 0.52) + 4;
+
+          // Darker washes toward the interior & underside, lighter sage at outer tips
+          const edgeFactor = Math.abs(t);
+          let colorIdx = Math.floor(rng() * 3);
+          if (edgeFactor > 0.65) colorIdx = 2 + Math.floor(rng() * 3);
+          else if (edgeFactor < 0.3) colorIdx = Math.floor(rng() * 2);
+
+          const col = watercolorGreens[colorIdx];
+          const petals = [];
+          const petalCount = 5;
+          for (let p = 0; p < petalCount; p++) {
+            const ang = (p / petalCount) * Math.PI * 2 + rng() * 0.7;
+            petals.push({
+              dx: Math.cos(ang) * baseRadius * (0.28 + rng() * 0.35),
+              dy: Math.sin(ang) * baseRadius * (0.24 + rng() * 0.3),
+              rx: baseRadius * (0.65 + rng() * 0.55),
+              ry: baseRadius * (0.5 + rng() * 0.45),
+              rot: rng() * Math.PI
+            });
+          }
+
+          foliageBlobs.push({
+            x,
+            y: by,
+            v,
+            col,
+            alpha: 0.16 + rng() * 0.16,
+            petals
+          });
+        }
       }
-      ctx.restore();
 
-      // Pop-in scale bounce for the 8-pointed metallic gold star
-      const s = progress < 1
-        ? 1 + Math.sin(progress * Math.PI) * 0.25
-        : 1 + Math.sin(performance.now() * 0.004) * 0.03;
-      ctx.scale(s * Math.min(1, progress * 1.4), s * Math.min(1, progress * 1.4));
-
-      // Drop shadow for star
-      ctx.shadowColor = 'rgba(30, 20, 10, 0.32)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetX = -6;
-      ctx.shadowOffsetY = 8;
-
-      // Draw 8-pointed faceted gold star
-      const outerR = 26;
-      const diagR = 15;
-      const innerR = 5.5;
-      const starPts = [];
-
-      for (let i = 0; i < 16; i++) {
-        const angle = (i * Math.PI) / 8 - Math.PI / 2;
-        let r = innerR;
-        if (i % 4 === 0) r = outerR;
-        else if (i % 2 === 0) r = diagR;
-        starPts.push({
-          x: Math.cos(angle) * r,
-          y: Math.sin(angle) * r
+      // Delicate watercolor top spire twig
+      const spireTips = [];
+      for (let s = 0; s < 10; s++) {
+        const sv = s / 10;
+        spireTips.push({
+          x: cx + (rng() - 0.5) * 4 * (1 - sv),
+          y: topY - sv * 26,
+          r: 3.5 * (1 - sv * 0.65)
         });
       }
 
-      // Render each triangular facet with alternating metallic gold shades
-      for (let i = 0; i < starPts.length; i++) {
-        const p1 = starPts[i];
-        const p2 = starPts[(i + 1) % starPts.length];
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.closePath();
-        ctx.fillStyle = i % 2 === 0 ? '#fce38a' : '#c99426';
-        ctx.fill();
+      // 2. Ornaments matching the reference watercolor tree (appear progressively on shake!)
+      // Each item gets a threshold (0.04 -> 0.96) so shaking reveals them gradually wave by wave
+      const rawDecorations = [
+        // Signature crimson ribbon bows (including the top bow from the reference image)
+        { type: 'bow', rx: 0.00, v: 0.96, scale: 0.88, order: 0.06 },
+        { type: 'bow', rx: -0.26, v: 0.78, scale: 0.92, order: 0.18 },
+        { type: 'bow', rx: 0.28, v: 0.82, scale: 0.86, order: 0.26 },
+        { type: 'bow', rx: 0.34, v: 0.63, scale: 0.96, order: 0.35 },
+        { type: 'bow', rx: -0.44, v: 0.56, scale: 0.90, order: 0.44 },
+        { type: 'bow', rx: -0.46, v: 0.37, scale: 1.05, order: 0.55 },
+        { type: 'bow', rx: 0.62, v: 0.32, scale: 1.02, order: 0.66 },
+        { type: 'bow', rx: -0.14, v: 0.24, scale: 1.04, order: 0.77 },
+        { type: 'bow', rx: 0.66, v: 0.15, scale: 0.95, order: 0.88 },
+
+        // Hanging red watercolor baubles
+        { type: 'redBauble', rx: -0.02, v: 0.88, r: 6.5, stringLen: 10, order: 0.10 },
+        { type: 'redBauble', rx: -0.04, v: 0.72, r: 8.0, stringLen: 12, order: 0.22 },
+        { type: 'redBauble', rx: -0.05, v: 0.49, r: 8.5, stringLen: 13, order: 0.40 },
+        { type: 'redBauble', rx: -0.68, v: 0.33, r: 7.2, stringLen: 10, order: 0.58 },
+        { type: 'redBauble', rx: -0.58, v: 0.06, r: 9.0, stringLen: 14, order: 0.73 },
+        { type: 'redBauble', rx: 0.04, v: 0.08, r: 8.2, stringLen: 12, order: 0.84 },
+
+        // Hanging metallic gold watercolor baubles
+        { type: 'goldBauble', rx: -0.07, v: 0.60, r: 8.2, stringLen: 12, order: 0.14 },
+        { type: 'goldBauble', rx: -0.52, v: 0.46, r: 8.8, stringLen: 12, order: 0.30 },
+        { type: 'goldBauble', rx: 0.14, v: 0.43, r: 8.6, stringLen: 13, order: 0.48 },
+        { type: 'goldBauble', rx: 0.56, v: 0.45, r: 9.2, stringLen: 14, order: 0.61 },
+        { type: 'goldBauble', rx: 0.28, v: 0.28, r: 9.6, stringLen: 16, order: 0.70 },
+        { type: 'goldBauble', rx: -0.45, v: 0.13, r: 10.5, stringLen: 15, order: 0.81 },
+        { type: 'goldBauble', rx: 0.34, v: 0.11, r: 8.4, stringLen: 15, order: 0.91 },
+        { type: 'goldBauble', rx: 0.48, v: 0.12, r: 8.8, stringLen: 14, order: 0.95 }
+      ];
+
+      const decorations = rawDecorations.map(item => {
+        const y = baseY - item.v * treeHeight;
+        const halfSpan = maxHalfW * Math.pow(1 - item.v, 0.88);
+        const x = cx + item.rx * halfSpan;
+        return {
+          ...item,
+          x,
+          y,
+          swingPhase: rng() * Math.PI * 2
+        };
+      });
+
+      // Tiny crimson holly berries & cream/gold paint splatters scattered across boughs
+      const splatters = [];
+      for (let i = 0; i < 68; i++) {
+        const v = 0.05 + rng() * 0.9;
+        const y = baseY - v * treeHeight;
+        const halfSpan = maxHalfW * Math.pow(1 - v, 0.86) * 1.06;
+        const x = cx + (rng() * 2 - 1) * halfSpan;
+        const kindRand = rng();
+        const kind = kindRand < 0.46 ? 'redBerry' : (kindRand < 0.78 ? 'creamDot' : 'goldSpeck');
+        splatters.push({
+          x,
+          y,
+          r: kind === 'redBerry' ? (1.8 + rng() * 2.1) : (1.3 + rng() * 1.9),
+          kind,
+          order: 0.05 + rng() * 0.92
+        });
       }
 
-      // Bright center glint
-      ctx.shadowColor = 'transparent';
-      const centerGlow = ctx.createRadialGradient(0, 0, 0, 0, 0, 9);
-      centerGlow.addColorStop(0, '#ffffff');
-      centerGlow.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = centerGlow;
+      return {
+        cx,
+        baseY,
+        topY,
+        treeHeight,
+        maxHalfW,
+        foliageBlobs,
+        spireTips,
+        decorations,
+        splatters
+      };
+    }
+
+    // Paints a hand-crafted watercolor red ribbon bow
+    function drawWatercolorBow(ctx, x, y, scale, reveal) {
+      if (reveal <= 0.01) return;
+      const bounce = reveal < 1
+        ? reveal * (1 + Math.sin(reveal * Math.PI) * 0.25)
+        : 1;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale * bounce, scale * bounce);
+      ctx.globalAlpha = Math.min(1, reveal * 1.3);
+
+      // Soft watercolor bleed halo behind bow
+      ctx.fillStyle = 'rgba(185, 22, 34, 0.22)';
       ctx.beginPath();
-      ctx.arc(0, 0, 9, 0, Math.PI * 2);
+      ctx.ellipse(-8, -2, 12, 8, -0.25, 0, Math.PI * 2);
+      ctx.ellipse(8, -2, 12, 8, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Left & right hanging ribbon tails
+      ctx.fillStyle = '#b81420';
+      ctx.beginPath();
+      ctx.moveTo(-2, 2);
+      ctx.quadraticCurveTo(-10, 12, -13, 21);
+      ctx.lineTo(-7, 20);
+      ctx.quadraticCurveTo(-4, 12, 0, 4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#9c0e18';
+      ctx.beginPath();
+      ctx.moveTo(2, 2);
+      ctx.quadraticCurveTo(10, 12, 14, 20);
+      ctx.lineTo(8, 21);
+      ctx.quadraticCurveTo(4, 12, 0, 4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Left & right bow loops (layered translucent strokes for watercolor look)
+      ctx.fillStyle = '#cf1926';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-11, -11, -21, -5, -17, 4);
+      ctx.bezierCurveTo(-14, 9, -5, 4, 0, 1);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(11, -11, 21, -5, 17, 4);
+      ctx.bezierCurveTo(14, 9, 5, 4, 0, 1);
+      ctx.closePath();
+      ctx.fill();
+
+      // Deeper crimson fold shadows inside the loops
+      ctx.fillStyle = 'rgba(122, 8, 16, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(-9, -1, 6, 2.5, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(9, -1, 6, 2.5, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Center knot
+      ctx.fillStyle = '#a30f1a';
+      ctx.beginPath();
+      ctx.roundRect(-3.2, -3.2, 6.4, 6.4, 2.2);
+      ctx.fill();
+
+      // Wet watercolor highlight
+      ctx.fillStyle = 'rgba(255, 195, 200, 0.45)';
+      ctx.beginPath();
+      ctx.arc(-9, -3.5, 2.1, 0, Math.PI * 2);
+      ctx.arc(8, -3.5, 2.0, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
+    }
+
+    // Paints a hanging red or metallic gold watercolor ornament bauble
+    function drawWatercolorBauble(ctx, x, y, r, stringLen, isGold, reveal, swayAngle) {
+      if (reveal <= 0.01) return;
+      const bounce = reveal < 1
+        ? reveal * (1 + Math.sin(reveal * Math.PI) * 0.28)
+        : 1;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(swayAngle * 1.45);
+      ctx.globalAlpha = Math.min(1, reveal * 1.35);
+
+      // Delicate gold hanging thread
+      ctx.strokeStyle = 'rgba(155, 128, 72, 0.65)';
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, stringLen);
+      ctx.stroke();
+
+      ctx.translate(0, stringLen + r * 0.85);
+      ctx.scale(bounce, bounce);
+
+      // Cap
+      ctx.fillStyle = '#8c6d2e';
+      ctx.fillRect(-2, -r - 2, 4, 2.5);
+
+      // Watercolor base wash
+      const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.32, r * 0.1, 0, 0, r * 1.15);
+      if (isGold) {
+        grad.addColorStop(0, '#fff3b8');
+        grad.addColorStop(0.45, '#dfb04a');
+        grad.addColorStop(0.85, '#b58324');
+        grad.addColorStop(1, 'rgba(150, 102, 18, 0.72)');
+      } else {
+        grad.addColorStop(0, '#ff858d');
+        grad.addColorStop(0.42, '#d41c28');
+        grad.addColorStop(0.85, '#960c15');
+        grad.addColorStop(1, 'rgba(115, 6, 13, 0.72)');
+      }
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Organic watercolor pigment edge texture
+      ctx.fillStyle = isGold ? 'rgba(138, 92, 14, 0.25)' : 'rgba(98, 4, 10, 0.25)';
+      ctx.beginPath();
+      ctx.arc(r * 0.22, r * 0.24, r * 0.68, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp specular highlight
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.32, -r * 0.32, r * 0.26, r * 0.16, -0.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function applyShakeImpulse(strength = 1) {
+      if (currentScene !== 3) return;
+      const now = performance.now();
+      if (now - lastShakeTimestamp < 190) return;
+      lastShakeTimestamp = now;
+
+      // Impart lively physical branch sway
+      const dir = (Math.random() > 0.5 ? 1 : -1);
+      treeSwayVelocity += dir * (0.065 * strength);
+
+      // Wiggle the top prompt banner
+      shakeBanner.classList.remove('wiggling');
+      void shakeBanner.offsetWidth;
+      shakeBanner.classList.add('wiggling');
+
+      // Advance decoration progress in smooth steps (~4-5 shakes to fully decorate)
+      const prevProgress = decorationProgress;
+      decorationProgress = Math.min(1, decorationProgress + 0.22 * strength);
+      const pct = Math.round(decorationProgress * 100);
+      shakeProgressFill.style.width = `${pct}%`;
+
+      // Play magical bell chime sparkle as new ornaments bloom
+      if (!isMuted && decorationProgress > prevProgress) {
+        ensureAudioContext();
+        const t = audioCtx.currentTime;
+        const notes = [1046.5, 1318.51, 1567.98, 2093.0];
+        const baseNote = notes[Math.min(3, Math.floor(decorationProgress * 3.9))];
+        playBellTone(baseNote, t, 0.75, 0.13);
+        playBellTone(baseNote * 1.25, t + 0.08, 0.85, 0.11);
+      }
+
+      if (decorationProgress < 1) {
+        shakeTitleText.textContent = `Keep shaking! (${pct}%)`;
+        shakeSubText.textContent = 'Ornaments are appearing on the tree...';
+      } else {
+        shakeTitleText.textContent = 'Merry Christmas!';
+        shakeSubText.textContent = isTouchDevice
+          ? 'Swipe up or left to read your letter'
+          : 'Tap "Read Your Letter" below when ready';
+        merryLabel.classList.add('visible');
+        if (readLetterBtn) {
+          readLetterBtn.classList.add('ready');
+        }
+        if (treeSwipeHint) {
+          treeSwipeHint.classList.add('ready');
+        }
+        if (treeSwipeHintText) {
+          treeSwipeHintText.textContent = 'Swipe up or left to read your letter';
+        }
+      }
+    }
+
+    function handleManualShakeClick(e) {
+      if (e) e.stopPropagation();
+      // Request iOS 13+ DeviceMotion permission on user tap if supported
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        DeviceMotionEvent.requestPermission().catch(() => {});
+      }
+      applyShakeImpulse(1.05);
+    }
+
+    function setupShakeSensors() {
+      if (motionListenerAttached) return;
+      motionListenerAttached = true;
+
+      // 1. Mobile Accelerometer Shake Detection
+      window.addEventListener('devicemotion', (event) => {
+        if (currentScene !== 3) return;
+        const acc = event.accelerationIncludingGravity || event.acceleration;
+        if (!acc) return;
+        const magnitude = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
+        // Standard gravity is ~9.8; shaking spikes above ~17.5
+        if (magnitude > 17.5) {
+          applyShakeImpulse(1.15);
+        }
+      });
+
+      // 2. Desktop / Pointer Rapid Wiggle Shake Detection
+      window.addEventListener('pointermove', (event) => {
+        if (currentScene !== 3) return;
+        const now = performance.now();
+        if (!lastMousePos) {
+          lastMousePos = { x: event.clientX, y: event.clientY };
+          return;
+        }
+        const dx = event.clientX - lastMousePos.x;
+        lastMousePos = { x: event.clientX, y: event.clientY };
+
+        if (Math.abs(dx) > 12) {
+          const dir = Math.sign(dx);
+          if (lastMouseDirX !== 0 && dir !== lastMouseDirX) {
+            if (now - mouseWiggleWindowStart > 700) {
+              mouseReversalCount = 0;
+              mouseWiggleWindowStart = now;
+            }
+            mouseReversalCount++;
+            if (mouseReversalCount >= 2) {
+              mouseReversalCount = 0;
+              applyShakeImpulse(0.95);
+            }
+          }
+          lastMouseDirX = dir;
+        }
+      });
+
+      // 3. Tapping/clicking anywhere on the watercolor tree canvas also shakes it
+      treeCanvas.addEventListener('click', () => {
+        if (currentScene === 3) {
+          applyShakeImpulse(1.0);
+        }
+      });
     }
 
     function startRibbonTreeAnimation() {
       if (treeAnimId) cancelAnimationFrame(treeAnimId);
+      setupShakeSensors();
+
+      // Reset Scene 3 state so the tree always starts bare!
+      decorationProgress = 0;
+      treeSwayAngle = 0;
+      treeSwayVelocity = 0;
       merryLabel.classList.remove('visible');
+      if (readLetterBtn) {
+        readLetterBtn.classList.remove('ready');
+      }
+      if (treeSwipeHint) {
+        treeSwipeHint.classList.remove('ready');
+      }
+      if (treeSwipeHintText) {
+        treeSwipeHintText.textContent = 'Swipe up to read your letter';
+      }
+      shakeBanner.classList.remove('visible');
+      shakeTitleText.textContent = 'Shake to decorate ✨';
+      shakeSubText.textContent = isTouchDevice
+        ? 'Shake phone or tap tree to decorate'
+        : 'Shake phone, wiggle mouse, or tap';
+      shakeProgressFill.style.width = '0%';
 
       const rect = treeCanvas.parentElement.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1793,130 +2404,150 @@
 
       const w = rect.width;
       const h = rect.height;
-      const cx = w * 0.49;
-      const baseY = h * 0.67;
-      const topY = h * 0.21;
-      const maxHalfWidth = Math.min(w * 0.34, 148);
+      watercolorTreeData = buildWatercolorTreeData(w, h);
 
-      const allPoints = buildRibbonPathPoints(cx, baseY, topY, maxHalfWidth);
-      const totalSegments = allPoints.length - 1;
-
-      const buildDuration = 2500; // 2.5s bottom-to-top build
+      const growDuration = 2100; // Bare watercolor tree grows upward in 2.1s
       const startTime = performance.now();
-      let labelShown = false;
+      let shakePromptShown = false;
 
-      function renderFrame(now) {
+      function renderWatercolorFrame(now) {
         const elapsed = now - startTime;
-        // Smooth ease-out-cubic growth from bottom to top
-        const rawT = Math.min(1, elapsed / buildDuration);
-        const easedT = 1 - Math.pow(1 - rawT, 2.1);
-        const visibleCount = Math.max(2, Math.floor(easedT * totalSegments));
+        const growT = Math.min(1, elapsed / growDuration);
+        const easedGrow = 1 - Math.pow(1 - growT, 2.4);
+
+        // Reveal the top "Shake" prompt once the bare tree has grown
+        if (growT >= 0.85 && !shakePromptShown) {
+          shakePromptShown = true;
+          shakeBanner.classList.add('visible');
+        }
+
+        // Spring-damped pendulum physics for tree sway when shaken
+        const springK = 0.045;
+        const damping = 0.90;
+        treeSwayVelocity += -springK * treeSwayAngle;
+        treeSwayVelocity *= damping;
+        treeSwayAngle += treeSwayVelocity;
 
         treeCtx.clearRect(0, 0, w, h);
 
-        // Pass 1: Cast realistic soft studio shadow onto the white surface (offset bottom-left)
-        treeCtx.save();
-        treeCtx.filter = 'blur(9px)';
-        for (let i = 0; i < visibleCount; i++) {
-          const p0 = allPoints[i];
-          const p1 = allPoints[i + 1];
-          const shadowOffsetX = -22 - (1 - (p0.v || 0)) * 12;
-          const shadowOffsetY = 14 + (1 - (p0.v || 0)) * 8;
+        const { cx, baseY, maxHalfW, foliageBlobs, spireTips, decorations, splatters } = watercolorTreeData;
 
+        // 1. Soft watercolor shadow wash beneath the tree base
+        const shadowAlpha = Math.min(1, easedGrow * 1.8);
+        treeCtx.save();
+        treeCtx.globalAlpha = shadowAlpha;
+        const shadowGrad = treeCtx.createRadialGradient(cx, baseY + 12, 8, cx, baseY + 12, maxHalfW * 1.15);
+        shadowGrad.addColorStop(0, 'rgba(34, 68, 54, 0.36)');
+        shadowGrad.addColorStop(0.55, 'rgba(54, 92, 76, 0.18)');
+        shadowGrad.addColorStop(1, 'rgba(54, 92, 76, 0)');
+        treeCtx.fillStyle = shadowGrad;
+        treeCtx.beginPath();
+        treeCtx.ellipse(cx, baseY + 12, maxHalfW * 1.12, 16, 0, 0, Math.PI * 2);
+        treeCtx.fill();
+
+        // Dark watercolor trunk
+        if (easedGrow > 0.04) {
+          treeCtx.fillStyle = '#1b3328';
           treeCtx.beginPath();
-          treeCtx.moveTo(p0.x + shadowOffsetX, p0.y - p0.width * 0.4 + shadowOffsetY);
-          treeCtx.lineTo(p1.x + shadowOffsetX, p1.y - p1.width * 0.4 + shadowOffsetY);
-          treeCtx.lineTo(p1.x + shadowOffsetX, p1.y + p1.width * 0.4 + shadowOffsetY);
-          treeCtx.lineTo(p0.x + shadowOffsetX, p0.y + p0.width * 0.4 + shadowOffsetY);
+          treeCtx.moveTo(cx - 6, baseY + 10);
+          treeCtx.lineTo(cx - 4, baseY - 16);
+          treeCtx.lineTo(cx + 4, baseY - 16);
+          treeCtx.lineTo(cx + 7, baseY + 10);
           treeCtx.closePath();
-          treeCtx.fillStyle = 'rgba(32, 38, 54, 0.24)';
           treeCtx.fill();
         }
         treeCtx.restore();
 
-        // Pass 2: Draw Back-Facing Ribbon Folds (z < 0) first for authentic 3D depth
-        for (let pass = 0; pass < 2; pass++) {
-          const drawingFront = pass === 1;
+        // Apply gentle pivot sway from the base of the tree when shaken
+        treeCtx.save();
+        treeCtx.translate(cx, baseY);
+        treeCtx.rotate(treeSwayAngle);
+        treeCtx.translate(-cx, -baseY);
 
-          for (let i = 0; i < visibleCount; i++) {
-            const p0 = allPoints[i];
-            const p1 = allPoints[i + 1];
-            const isFront = p0.z >= -0.05;
+        // 2. Render Bare Watercolor Foliage Washes from bottom to top
+        for (let i = 0; i < foliageBlobs.length; i++) {
+          const blob = foliageBlobs[i];
+          if (blob.v > easedGrow) continue;
+          const localScale = Math.min(1, (easedGrow - blob.v) * 6 + 0.25);
 
-            if (isFront !== drawingFront) continue;
+          treeCtx.save();
+          treeCtx.translate(blob.x, blob.y);
+          treeCtx.scale(localScale, localScale);
+          treeCtx.fillStyle = `rgba(${blob.col.r}, ${blob.col.g}, ${blob.col.b}, ${blob.alpha})`;
 
-            // Swallowtail notch at the very tip of the bottom ribbon tail (i === 0..4)
-            let w0 = p0.width;
-            let w1 = p1.width;
-            if (p0.isTail && p0.tailT < 0.06) {
-              w0 *= (p0.tailT / 0.06) * 0.45 + 0.55;
-            }
-
-            const y0Top = p0.y - w0 * 0.5;
-            const y0Bot = p0.y + w0 * 0.5;
-            const y1Top = p1.y - w1 * 0.5;
-            const y1Bot = p1.y + w1 * 0.5;
-
-            // Satin vertical gradient for metallic/silk sheen
-            const grad = treeCtx.createLinearGradient(0, Math.min(y0Top, y1Top), 0, Math.max(y0Bot, y1Bot));
-            if (drawingFront) {
-              // Bright crimson satin with specular sheen
-              const sheen = 0.5 + 0.5 * Math.cos((p0.x - cx) / maxHalfWidth * 1.4);
-              grad.addColorStop(0, '#ff6b72'); // top satin edge catchlight
-              grad.addColorStop(0.14, sheen > 0.65 ? '#e61c24' : '#c9121a');
-              grad.addColorStop(0.52, sheen > 0.7 ? '#f02b34' : '#b80e16');
-              grad.addColorStop(0.88, '#8a080e');
-              grad.addColorStop(1, '#5e0408');
-            } else {
-              // Inner shadowed back side of the spiral ribbon
-              grad.addColorStop(0, '#6e070c');
-              grad.addColorStop(0.5, '#4d0407');
-              grad.addColorStop(1, '#360204');
-            }
-
+          for (let p = 0; p < blob.petals.length; p++) {
+            const pt = blob.petals[p];
             treeCtx.beginPath();
-            treeCtx.moveTo(p0.x, y0Top);
-            treeCtx.lineTo(p1.x, y1Top);
-            treeCtx.lineTo(p1.x, y1Bot);
-            treeCtx.lineTo(p0.x, y0Bot);
-            treeCtx.closePath();
-            treeCtx.fillStyle = grad;
+            treeCtx.ellipse(pt.dx, pt.dy, pt.rx, pt.ry, pt.rot, 0, Math.PI * 2);
             treeCtx.fill();
+          }
+          treeCtx.restore();
+        }
 
-            // Subtle stitched satin selvage edge highlight on front bands
-            if (drawingFront) {
-              treeCtx.strokeStyle = 'rgba(255, 190, 195, 0.35)';
-              treeCtx.lineWidth = 0.8;
-              treeCtx.beginPath();
-              treeCtx.moveTo(p0.x, y0Top + 1.2);
-              treeCtx.lineTo(p1.x, y1Top + 1.2);
-              treeCtx.stroke();
+        // Delicate watercolor spire tip at top
+        if (easedGrow > 0.92) {
+          const spireAlpha = (easedGrow - 0.92) / 0.08;
+          treeCtx.fillStyle = `rgba(56, 114, 88, ${0.42 * spireAlpha})`;
+          spireTips.forEach(st => {
+            treeCtx.beginPath();
+            treeCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            treeCtx.fill();
+          });
+        }
+
+        // 3. Gradually revealed Watercolor Splatters & Berries (only appear as user shakes!)
+        if (decorationProgress > 0) {
+          for (let i = 0; i < splatters.length; i++) {
+            const sp = splatters[i];
+            if (decorationProgress < sp.order) continue;
+            const reveal = Math.min(1, (decorationProgress - sp.order) / 0.12);
+            treeCtx.save();
+            treeCtx.globalAlpha = reveal * 0.88;
+            if (sp.kind === 'redBerry') {
+              treeCtx.fillStyle = '#c41420';
+            } else if (sp.kind === 'creamDot') {
+              treeCtx.fillStyle = '#fff9e6';
+            } else {
+              treeCtx.fillStyle = '#e0ac3b';
+            }
+            treeCtx.beginPath();
+            treeCtx.arc(sp.x, sp.y, sp.r * reveal, 0, Math.PI * 2);
+            treeCtx.fill();
+            treeCtx.restore();
+          }
+
+          // 4. Gradually revealed Ribbon Bows & Hanging Watercolor Ornaments
+          for (let i = 0; i < decorations.length; i++) {
+            const dec = decorations[i];
+            if (decorationProgress < dec.order) continue;
+            const reveal = Math.min(1, (decorationProgress - dec.order) / 0.14);
+
+            if (dec.type === 'bow') {
+              drawWatercolorBow(treeCtx, dec.x, dec.y, dec.scale, reveal);
+            } else {
+              const localSway = treeSwayAngle * 1.8 + Math.sin(now * 0.0025 + dec.swingPhase) * 0.025;
+              drawWatercolorBauble(
+                treeCtx,
+                dec.x,
+                dec.y,
+                dec.r,
+                dec.stringLen,
+                dec.type === 'goldBauble',
+                reveal,
+                localSway
+              );
             }
           }
         }
 
-        // Pass 3: Once ribbon reaches top apex, pop in the glowing golden star
-        const starProgress = Math.max(0, (elapsed - buildDuration * 0.88) / 550);
-        const topPoint = allPoints[allPoints.length - 1];
-        drawStarTopper(treeCtx, topPoint.x, topPoint.y - 4, starProgress);
-
-        // Reveal "Merry Christmas" serif title right after star pops in
-        if (starProgress > 0.45 && !labelShown) {
-          labelShown = true;
-          merryLabel.classList.add('visible');
-
-          // Schedule smooth transition to Scene 4 (Heartfelt Letter)
-          sceneTimer = setTimeout(() => {
-            if (currentScene === 3) goToScene(4);
-          }, 3400);
-        }
+        treeCtx.restore();
 
         if (currentScene === 3) {
-          treeAnimId = requestAnimationFrame(renderFrame);
+          treeAnimId = requestAnimationFrame(renderWatercolorFrame);
         }
       }
 
-      treeAnimId = requestAnimationFrame(renderFrame);
+      treeAnimId = requestAnimationFrame(renderWatercolorFrame);
     }
 
     function stopRibbonTreeAnimation() {
@@ -1924,38 +2555,75 @@
         cancelAnimationFrame(treeAnimId);
         treeAnimId = null;
       }
+      if (shakeBanner) {
+        shakeBanner.classList.remove('visible');
+      }
     }
 
     /* =========================================================================
-       SCENE 4: EDITABLE HEARTFELT LETTER & FULL REPLAY
+       MOBILE / TOUCH SWIPE GESTURE NAVIGATION (SCENES 2 & 3)
        ========================================================================= */
-    let isEditingNote = false;
-    const letterTextEl = document.getElementById('letter-text');
-    const letterSigEl = document.getElementById('letter-signature');
-    const editBtn = document.getElementById('edit-note-btn');
-    const editBtnLabel = document.getElementById('edit-btn-label');
+    const appStage = document.getElementById('app-stage');
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let isTrackingSwipe = false;
 
-    function toggleEditNote() {
-      isEditingNote = !isEditingNote;
-      letterTextEl.contentEditable = isEditingNote ? 'true' : 'false';
-      letterSigEl.contentEditable = isEditingNote ? 'true' : 'false';
+    function handleStageSwipeStart(x, y, target) {
+      if (currentScene === 1 || currentScene === 4) {
+        isTrackingSwipe = false;
+        return;
+      }
+      if (target && target.closest('#audio-bar')) {
+        isTrackingSwipe = false;
+        return;
+      }
+      touchStartX = x;
+      touchStartY = y;
+      touchStartTime = performance.now();
+      isTrackingSwipe = true;
+    }
 
-      if (isEditingNote) {
-        editBtn.classList.add('active-edit');
-        editBtnLabel.textContent = 'Save Note';
-        letterTextEl.focus();
-        showToast('Tap text to customize your letter');
-      } else {
-        editBtn.classList.remove('active-edit');
-        editBtnLabel.textContent = 'Write Your Note';
-        showToast('Heartfelt letter updated!');
+    function handleStageSwipeEnd(x, y) {
+      if (!isTrackingSwipe) return;
+      isTrackingSwipe = false;
+
+      const dx = x - touchStartX;
+      const dy = y - touchStartY;
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+      const elapsed = performance.now() - touchStartTime;
+
+      // Ignore slow drags or tiny taps
+      if (elapsed > 900 || Math.max(absX, absY) < 48) return;
+
+      const isSwipeLeft = absX > absY && dx < -48;
+      const isSwipeUp = absY >= absX && dy < -48;
+
+      if (currentScene === 2 && (isSwipeLeft || isSwipeUp)) {
+        goToScene(3);
+      } else if (currentScene === 3 && (isSwipeLeft || isSwipeUp)) {
+        // Advance cleanly to the heartfelt letter
+        goToScene(4);
       }
     }
 
-    function replayExperience() {
-      if (isEditingNote) {
-        toggleEditNote();
+    appStage.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) {
+        handleStageSwipeStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
       }
+    }, { passive: true });
+
+    appStage.addEventListener('touchend', (e) => {
+      if (e.changedTouches && e.changedTouches.length === 1) {
+        handleStageSwipeEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      }
+    }, { passive: true });
+
+    /* =========================================================================
+       SCENE 4: FULL REPLAY & RESPONSIVE HANDLING
+       ========================================================================= */
+    function replayExperience() {
       if (sceneTimer) {
         clearTimeout(sceneTimer);
         sceneTimer = null;
@@ -1996,9 +2664,17 @@
       goToScene(1);
     }
 
-    // Handle responsive window resize
+    // Handle responsive window resize across mobile, tablet & desktop
     window.addEventListener('resize', () => {
       if (currentScene === 2) initSnowflakes();
+      if (currentScene === 3) {
+        const rect = treeCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        treeCanvas.width = rect.width * dpr;
+        treeCanvas.height = rect.height * dpr;
+        treeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        watercolorTreeData = buildWatercolorTreeData(rect.width, rect.height);
+      }
     });
   </script>
 </body>
