@@ -1953,6 +1953,10 @@
     let treeSwayAngle = 0;
     let treeSwayVelocity = 0;
     let lastShakeTimestamp = 0;
+    let treeCanvasWidth = 0;
+    let treeCanvasHeight = 0;
+    let watercolorFoliageCanvas = null;
+    let treeFrameRenderer = null;
     let watercolorTreeData = null;
     let motionListenerAttached = false;
     let lastMousePos = null;
@@ -2121,6 +2125,28 @@
       };
     }
 
+    function buildWatercolorFoliageCache(treeData, width, height, dpr) {
+      const cache = document.createElement('canvas');
+      cache.width = Math.round(width * dpr);
+      cache.height = Math.round(height * dpr);
+      const ctx = cache.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      treeData.foliageBlobs.forEach(blob => {
+        ctx.save();
+        ctx.translate(blob.x, blob.y);
+        ctx.fillStyle = `rgba(${blob.col.r}, ${blob.col.g}, ${blob.col.b}, ${blob.alpha})`;
+        blob.petals.forEach(pt => {
+          ctx.beginPath();
+          ctx.ellipse(pt.dx, pt.dy, pt.rx, pt.ry, pt.rot, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      });
+
+      return cache;
+    }
+
     // Paints a hand-crafted watercolor red ribbon bow
     function drawWatercolorBow(ctx, x, y, scale, reveal) {
       if (reveal <= 0.01) return;
@@ -2267,6 +2293,9 @@
       // Impart lively physical branch sway
       const dir = (Math.random() > 0.5 ? 1 : -1);
       treeSwayVelocity += dir * (0.065 * strength);
+      if (!treeAnimId && treeFrameRenderer) {
+        treeAnimId = requestAnimationFrame(treeFrameRenderer);
+      }
 
       // Wiggle the top prompt banner
       shakeBanner.classList.remove('wiggling');
@@ -2371,8 +2400,33 @@
       });
     }
 
+    function resizeWatercolorTreeCanvas() {
+      const rect = treeCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      treeCanvasWidth = rect.width;
+      treeCanvasHeight = rect.height;
+      treeCanvas.width = Math.round(treeCanvasWidth * dpr);
+      treeCanvas.height = Math.round(treeCanvasHeight * dpr);
+      treeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      watercolorTreeData = buildWatercolorTreeData(treeCanvasWidth, treeCanvasHeight);
+      watercolorFoliageCanvas = buildWatercolorFoliageCache(
+        watercolorTreeData,
+        treeCanvasWidth,
+        treeCanvasHeight,
+        dpr
+      );
+    }
+
+    function requestTreeRender() {
+      if (currentScene === 3 && !treeAnimId && treeFrameRenderer) {
+        treeAnimId = requestAnimationFrame(treeFrameRenderer);
+      }
+    }
+
     function startRibbonTreeAnimation() {
       if (treeAnimId) cancelAnimationFrame(treeAnimId);
+      treeAnimId = null;
+      treeFrameRenderer = null;
       setupShakeSensors();
 
       // Reset Scene 3 state so the tree always starts bare!
@@ -2396,15 +2450,7 @@
         : 'Shake phone, wiggle mouse, or tap';
       shakeProgressFill.style.width = '0%';
 
-      const rect = treeCanvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      treeCanvas.width = rect.width * dpr;
-      treeCanvas.height = rect.height * dpr;
-      treeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const w = rect.width;
-      const h = rect.height;
-      watercolorTreeData = buildWatercolorTreeData(w, h);
+      resizeWatercolorTreeCanvas();
 
       const growDuration = 2100; // Bare watercolor tree grows upward in 2.1s
       const startTime = performance.now();
@@ -2428,9 +2474,9 @@
         treeSwayVelocity *= damping;
         treeSwayAngle += treeSwayVelocity;
 
-        treeCtx.clearRect(0, 0, w, h);
+        treeCtx.clearRect(0, 0, treeCanvasWidth, treeCanvasHeight);
 
-        const { cx, baseY, maxHalfW, foliageBlobs, spireTips, decorations, splatters } = watercolorTreeData;
+        const { cx, baseY, maxHalfW, spireTips, decorations, splatters } = watercolorTreeData;
 
         // 1. Soft watercolor shadow wash beneath the tree base
         const shadowAlpha = Math.min(1, easedGrow * 1.8);
@@ -2458,31 +2504,20 @@
         }
         treeCtx.restore();
 
-        // Apply gentle pivot sway from the base of the tree when shaken
+        // Draw the costly watercolor washes from a pre-rendered layer.
+        treeCtx.save();
+        treeCtx.translate(cx, baseY);
+        treeCtx.rotate(treeSwayAngle);
+        treeCtx.scale(1, easedGrow);
+        treeCtx.translate(-cx, -baseY);
+        treeCtx.drawImage(watercolorFoliageCanvas, 0, 0, treeCanvasWidth, treeCanvasHeight);
+        treeCtx.restore();
+
+        // Apply gentle pivot sway to the spire and decorations.
         treeCtx.save();
         treeCtx.translate(cx, baseY);
         treeCtx.rotate(treeSwayAngle);
         treeCtx.translate(-cx, -baseY);
-
-        // 2. Render Bare Watercolor Foliage Washes from bottom to top
-        for (let i = 0; i < foliageBlobs.length; i++) {
-          const blob = foliageBlobs[i];
-          if (blob.v > easedGrow) continue;
-          const localScale = Math.min(1, (easedGrow - blob.v) * 6 + 0.25);
-
-          treeCtx.save();
-          treeCtx.translate(blob.x, blob.y);
-          treeCtx.scale(localScale, localScale);
-          treeCtx.fillStyle = `rgba(${blob.col.r}, ${blob.col.g}, ${blob.col.b}, ${blob.alpha})`;
-
-          for (let p = 0; p < blob.petals.length; p++) {
-            const pt = blob.petals[p];
-            treeCtx.beginPath();
-            treeCtx.ellipse(pt.dx, pt.dy, pt.rx, pt.ry, pt.rot, 0, Math.PI * 2);
-            treeCtx.fill();
-          }
-          treeCtx.restore();
-        }
 
         // Delicate watercolor spire tip at top
         if (easedGrow > 0.92) {
@@ -2542,12 +2577,20 @@
 
         treeCtx.restore();
 
-        if (currentScene === 3) {
+        if (currentScene === 3 && (
+          elapsed < growDuration ||
+          now - lastShakeTimestamp < 1000 ||
+          Math.abs(treeSwayAngle) > 0.001 ||
+          Math.abs(treeSwayVelocity) > 0.001
+        )) {
           treeAnimId = requestAnimationFrame(renderWatercolorFrame);
+        } else {
+          treeAnimId = null;
         }
       }
 
-      treeAnimId = requestAnimationFrame(renderWatercolorFrame);
+      treeFrameRenderer = renderWatercolorFrame;
+      treeAnimId = requestAnimationFrame(treeFrameRenderer);
     }
 
     function stopRibbonTreeAnimation() {
@@ -2555,6 +2598,7 @@
         cancelAnimationFrame(treeAnimId);
         treeAnimId = null;
       }
+      treeFrameRenderer = null;
       if (shakeBanner) {
         shakeBanner.classList.remove('visible');
       }
@@ -2668,12 +2712,8 @@
     window.addEventListener('resize', () => {
       if (currentScene === 2) initSnowflakes();
       if (currentScene === 3) {
-        const rect = treeCanvas.parentElement.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        treeCanvas.width = rect.width * dpr;
-        treeCanvas.height = rect.height * dpr;
-        treeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        watercolorTreeData = buildWatercolorTreeData(rect.width, rect.height);
+        resizeWatercolorTreeCanvas();
+        requestTreeRender();
       }
     });
   </script>
