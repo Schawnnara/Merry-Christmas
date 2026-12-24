@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>A Special Christmas Gift For You</title>
+  <title>A Heartfelt Christmas Wish</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -894,7 +894,7 @@
           <circle cx="6" cy="18" r="3"></circle>
           <circle cx="18" cy="16" r="3"></circle>
         </svg>
-        <span id="custom-track-label">Load MP3</span>
+        <span id="custom-track-label">Video Project 1</span>
       </button>
       <input type="file" id="custom-audio-input" accept="audio/*" style="display:none" onchange="handleCustomAudioUpload(event)" />
     </div>
@@ -1145,20 +1145,14 @@
 
             <!-- Large 3D Beveled Metallic Gold Star -->
             <g transform="translate(58, 76)">
-              <!-- 10 beveled triangular facets around center (0,0) -->
-              <!-- Top point (0,-46), inner TR (13,-14) -->
               <polygon points="0,0 0,-46 13,-14" fill="url(#goldFacetLight)"/>
               <polygon points="0,0 0,-46 -13,-14" fill="url(#goldFacetDark)"/>
-              <!-- Right point (45,-14), inner BR (21,9) -->
               <polygon points="0,0 13,-14 45,-14" fill="url(#goldFacetLight)"/>
               <polygon points="0,0 45,-14 21,9" fill="url(#goldFacetDark)"/>
-              <!-- Bottom Right point (28,39), inner B (0,22) -->
               <polygon points="0,0 21,9 28,39" fill="url(#goldFacetLight)"/>
               <polygon points="0,0 28,39 0,22" fill="url(#goldFacetDark)"/>
-              <!-- Bottom Left point (-28,39), inner BL (-21,9) -->
               <polygon points="0,0 0,22 -28,39" fill="url(#goldFacetLight)"/>
               <polygon points="0,0 -28,39 -21,9" fill="url(#goldFacetDark)"/>
-              <!-- Left point (-45,-14), inner TL (-13,-14) -->
               <polygon points="0,0 -21,9 -45,-14" fill="url(#goldFacetLight)"/>
               <polygon points="0,0 -45,-14 -13,-14" fill="url(#goldFacetDark)"/>
             </g>
@@ -1186,9 +1180,7 @@
 
             <!-- Layered Pine Foliage -->
             <path d="M 65 24 L 44 52 L 52 52 L 34 78 L 44 78 L 24 106 L 36 106 L 16 134 L 114 134 L 94 106 L 106 106 L 86 78 L 96 78 L 78 52 L 86 52 Z" fill="#1b3b1a"/>
-            <!-- Darker pine depth shadow -->
             <path d="M 65 24 L 65 134 L 114 134 L 94 106 L 106 106 L 86 78 L 96 78 L 78 52 L 86 52 Z" fill="#122911" opacity="0.65"/>
-            <!-- Lighter pine needle tufts -->
             <path d="M 65 30 L 49 50 L 62 48 Z M 55 56 L 38 76 L 56 73 Z M 46 82 L 28 104 L 50 100 Z M 38 108 L 21 131 L 48 128 Z" fill="#2c592a"/>
 
             <!-- Top Gold Star -->
@@ -1215,14 +1207,14 @@
         <!-- Sharp Unfiltered Heartfelt Letter Content -->
         <div class="letter-content-layer">
           <div>
-            <div class="letter-salutation">Merry Christmas,</div>
+            <div class="letter-salutation">Wherever this season finds you,</div>
             <div id="letter-text" class="letter-body">
-              Wishing you a season filled with warmth, joy, and peace. May your heart light with hope, and the coming year bring your dreams closer with good health, success, and happiness.
+              May these moments of Christmas bring you a little warmth, a quiet joy, and peace for the heart. May cherished memories glow softly behind you, hope shine brightly ahead, and the new year welcome you with comfort, laughter, and beautiful possibilities.
             </div>
           </div>
           <div id="letter-signature" class="letter-signoff">
-            With love,
-            <span class="letter-signature-name">Schawnnara</span>
+            Warmest wishes,
+            <span class="letter-signature-name">Schawnnara Jiri</span>
           </div>
         </div>
       </div>
@@ -1252,7 +1244,7 @@
 
     /* =========================================================================
        FESTIVE WEB AUDIO ENGINE ("IT'S TIME!" WHISTLE + CHRISTMAS CHIMES/SLEIGH)
-       & OPTIONAL CUSTOM MP3 PLAYER
+       & CUSTOM "IT'S TIMEEEE" CLIP PLAYER
        ========================================================================= */
     let audioCtx = null;
     let masterGain = null;
@@ -1261,6 +1253,11 @@
     let loopIntervalId = null;
     let customAudioEl = null;
     let customAudioUrl = null;
+    let customClipStopTimer = null;
+
+    // --- Default track and optional custom clip settings ---
+    const CUSTOM_CLIP_START_SEC = 0;    // Start position in seconds
+    const CUSTOM_CLIP_LENGTH_SEC = 0;   // 0 = play the entire file
 
     const audioBarEl = document.getElementById('audio-bar');
     const audioStatusText = document.getElementById('audio-status-text');
@@ -1279,6 +1276,51 @@
       }
     }
 
+    function playCustomItsTimeClip() {
+      if (!customAudioEl) return;
+      if (customClipStopTimer) {
+        clearTimeout(customClipStopTimer);
+        customClipStopTimer = null;
+      }
+
+      if (customAudioEl.readyState >= 1) {
+        customAudioEl.currentTime = CUSTOM_CLIP_START_SEC > 0 ? CUSTOM_CLIP_START_SEC : 0;
+      }
+
+      customAudioEl.muted = isMuted;
+      customAudioEl.play().then(() => {
+        updateAudioUI(true);
+
+        if (CUSTOM_CLIP_LENGTH_SEC > 0) {
+          customClipStopTimer = setTimeout(() => {
+            if (customAudioEl) {
+              customAudioEl.pause();
+              updateAudioUI(false);
+            }
+          }, CUSTOM_CLIP_LENGTH_SEC * 1000);
+        }
+      }).catch((err) => {
+        console.warn('Audio playback failed:', err);
+        showToast('Could not play Video-Project-1.m4a — tap Video Project 1 to pick file');
+        startHolidaySoundtrackFallback();
+      });
+    }
+
+    function startHolidaySoundtrackFallback() {
+      if (loopIntervalId) {
+        clearInterval(loopIntervalId);
+        loopIntervalId = null;
+      }
+      updateAudioUI(true);
+      playItsTimeWhistle();
+      setTimeout(() => {
+        if (currentScene >= 2) {
+          scheduleHolidayPhrase();
+          loopIntervalId = setInterval(scheduleHolidayPhrase, 16 * 420);
+        }
+      }, 1250);
+    }
+
     function handleCustomAudioUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -1291,11 +1333,15 @@
       if (customAudioEl) {
         customAudioEl.pause();
       }
+      if (customClipStopTimer) {
+        clearTimeout(customClipStopTimer);
+        customClipStopTimer = null;
+      }
+
       customAudioEl = new Audio(customAudioUrl);
-      customAudioEl.loop = true;
+      customAudioEl.loop = false;
       customAudioEl.muted = isMuted;
 
-      // Stop synthesized loop if switching to user's own MP3
       if (loopIntervalId) {
         clearInterval(loopIntervalId);
         loopIntervalId = null;
@@ -1305,12 +1351,17 @@
       customTrackLabel.textContent = shortName || 'Custom MP3';
       showToast('Loaded: ' + file.name);
 
-      // Only start playing immediately if already past the initial unwrap screen (Scene 2+)
       if (currentScene >= 2 && (isMusicPlaying || !isMuted)) {
-        customAudioEl.play().then(() => {
-          updateAudioUI(true);
-        }).catch(() => {});
+        playCustomItsTimeClip();
       }
+    }
+
+    function loadDefaultAudioTrack() {
+      customAudioEl = new Audio('Video-Project-1.m4a');
+      customAudioEl.preload = 'auto';
+      customAudioEl.loop = false;
+      customAudioEl.muted = isMuted;
+      customTrackLabel.textContent = 'Video Project 1';
     }
 
     function updateAudioUI(playing) {
@@ -1349,13 +1400,11 @@
       ensureAudioContext();
       const now = audioCtx.currentTime;
 
-      // 1. Resonant Vocal Formant Voice ("It's" [ɪ] -> "Tiiiime!" [aɪ] -> [i])
       const vocalSaw = audioCtx.createOscillator();
       const vocalTri = audioCtx.createOscillator();
       vocalSaw.type = 'sawtooth';
       vocalTri.type = 'triangle';
 
-      // Pitch contour: "It's" (G5 = 783.99Hz) -> "Time!" (B5 -> D6 -> G6 whistle transition)
       vocalSaw.frequency.setValueAtTime(783.99, now);
       vocalSaw.frequency.setValueAtTime(783.99, now + 0.24);
       vocalSaw.frequency.exponentialRampToValueAtTime(1174.66, now + 0.36);
@@ -1366,7 +1415,6 @@
       vocalTri.frequency.exponentialRampToValueAtTime(1174.66, now + 0.36);
       vocalTri.frequency.exponentialRampToValueAtTime(1567.98, now + 0.62);
 
-      // Dual formant bandpass filters shaping human vowel resonance
       const f1 = audioCtx.createBiquadFilter();
       const f2 = audioCtx.createBiquadFilter();
       f1.type = 'bandpass';
@@ -1374,7 +1422,6 @@
       f1.Q.value = 5.5;
       f2.Q.value = 7.0;
 
-      // Vowel morph: "It's" (F1=420, F2=2100) -> "Tiiiime" (F1=780, F2=1650 -> F1=360, F2=2450)
       f1.frequency.setValueAtTime(420, now);
       f1.frequency.setValueAtTime(780, now + 0.28);
       f1.frequency.linearRampToValueAtTime(360, now + 0.85);
@@ -1386,11 +1433,10 @@
       const vocalEnv = audioCtx.createGain();
       vocalEnv.gain.setValueAtTime(0.001, now);
       vocalEnv.gain.linearRampToValueAtTime(0.24, now + 0.04);
-      vocalEnv.gain.exponentialRampToValueAtTime(0.03, now + 0.23); // crisp consonant gap for "t's"
+      vocalEnv.gain.exponentialRampToValueAtTime(0.03, now + 0.23);
       vocalEnv.gain.linearRampToValueAtTime(0.32, now + 0.32);
       vocalEnv.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
 
-      // Crisp noise burst for the "t's" and "T-" consonants
       const consLen = Math.floor(audioCtx.sampleRate * 0.06);
       const consBuf = audioCtx.createBuffer(1, consLen, audioCtx.sampleRate);
       const cData = consBuf.getChannelData(0);
@@ -1407,7 +1453,6 @@
       consGain.connect(masterGain);
       consSrc.start(now + 0.22);
 
-      // 2. Signature Soaring Whistle-Register Note (G6 -> B6 -> D7!)
       const whistleOsc = audioCtx.createOscillator();
       const whistleSub = audioCtx.createOscillator();
       const vibrato = audioCtx.createOscillator();
@@ -1464,14 +1509,12 @@
       whistleSub.stop(now + 2.5);
       vibrato.stop(now + 2.5);
 
-      // Shimmering harp glissando sparkle underneath the whistle
       const shimmerFreqs = [783.99, 987.77, 1174.66, 1567.98, 1975.53, 2349.32];
       shimmerFreqs.forEach((f, idx) => {
         playBellTone(f, now + 0.55 + idx * 0.075, 1.1, 0.08);
       });
     }
 
-    // Celesta / Bell Chime Tone Generator
     function playBellTone(freq, startTime, duration = 0.9, volume = 0.16) {
       if (!audioCtx || !masterGain) return;
       const osc1 = audioCtx.createOscillator();
@@ -1481,7 +1524,6 @@
       osc1.type = 'sine';
       osc1.frequency.setValueAtTime(freq, startTime);
 
-      // Overtone shimmer for celesta/glockenspiel sparkle
       osc2.type = 'sine';
       osc2.frequency.setValueAtTime(freq * 2, startTime);
       const overtoneGain = audioCtx.createGain();
@@ -1503,7 +1545,6 @@
       osc2.stop(startTime + duration + 0.05);
     }
 
-    // Crisp Sleigh Bell Shake Percussion
     function playSleighBell(startTime, volume = 0.09) {
       if (!audioCtx || !masterGain) return;
       const len = Math.floor(audioCtx.sampleRate * 0.16);
@@ -1536,7 +1577,6 @@
       src.start(startTime);
     }
 
-    // Warm Piano Chord Pad
     function playPianoChord(freqs, startTime, duration = 1.6, volume = 0.075) {
       if (!audioCtx || !masterGain) return;
       freqs.forEach(f => {
@@ -1564,49 +1604,41 @@
       });
     }
 
-    // Schedules one 4-bar phrase of the festive G-major Christmas bell & sleigh motif
     function scheduleHolidayPhrase() {
       if (!audioCtx || isMuted) return;
       const t0 = audioCtx.currentTime + 0.05;
-      const beat = 0.42; // Upbeat festive tempo (~142 BPM)
+      const beat = 0.42;
 
-      // 4-Bar Chord Progression: Gmaj -> G/B -> Cmaj -> Cm6 (iconic nostalgic Christmas turnaround!)
-      playPianoChord([196.00, 246.94, 293.66], t0 + 0 * beat, beat * 3.8, 0.07);          // G
-      playPianoChord([246.94, 293.66, 392.00], t0 + 4 * beat, beat * 3.8, 0.07);          // G/B
-      playPianoChord([261.63, 329.63, 392.00], t0 + 8 * beat, beat * 3.8, 0.075);         // C
-      playPianoChord([261.63, 311.13, 392.00, 440.00], t0 + 12 * beat, beat * 3.8, 0.075);// Cm6
+      playPianoChord([196.00, 246.94, 293.66], t0 + 0 * beat, beat * 3.8, 0.07);
+      playPianoChord([246.94, 293.66, 392.00], t0 + 4 * beat, beat * 3.8, 0.07);
+      playPianoChord([261.63, 329.63, 392.00], t0 + 8 * beat, beat * 3.8, 0.075);
+      playPianoChord([261.63, 311.13, 392.00, 440.00], t0 + 12 * beat, beat * 3.8, 0.075);
 
-      // Sleigh bells on every beat & upbeat eighth-note
       for (let b = 0; b < 16; b++) {
         playSleighBell(t0 + b * beat, b % 2 === 0 ? 0.095 : 0.055);
       }
 
-      // Sparkling Celesta / Glockenspiel Motif inspired by "All I Want for Christmas Is You"
       const melody = [
-        // Bar 1 (G)
-        { f: 783.99, s: 0.0, d: 0.6 },   // G5
-        { f: 987.77, s: 0.5, d: 0.6 },   // B5
-        { f: 1174.66, s: 1.0, d: 0.7 },  // D6
-        { f: 1318.51, s: 1.5, d: 0.6 },  // E6
-        { f: 1174.66, s: 2.0, d: 0.8 },  // D6
-        { f: 987.77, s: 3.0, d: 0.7 },   // B5
-        // Bar 2 (G/B)
-        { f: 880.00, s: 4.0, d: 0.6 },   // A5
-        { f: 987.77, s: 4.5, d: 0.6 },   // B5
-        { f: 1174.66, s: 5.0, d: 0.9 },  // D6
-        { f: 987.77, s: 6.0, d: 0.7 },   // B5
-        { f: 783.99, s: 7.0, d: 0.7 },   // G5
-        // Bar 3 (C)
-        { f: 1046.50, s: 8.0, d: 0.6 },  // C6
-        { f: 1174.66, s: 8.5, d: 0.6 },  // D6
-        { f: 1318.51, s: 9.0, d: 0.9 },  // E6
-        { f: 1174.66, s: 10.0, d: 0.7 }, // D6
-        { f: 1046.50, s: 11.0, d: 0.7 }, // C6
-        // Bar 4 (Cm6 -> D7 turnaround)
-        { f: 987.77, s: 12.0, d: 0.6 },  // B5
-        { f: 880.00, s: 12.5, d: 0.6 },  // A5
-        { f: 783.99, s: 13.0, d: 0.9 },  // G5
-        { f: 880.00, s: 14.5, d: 0.9 }   // A5
+        { f: 783.99, s: 0.0, d: 0.6 },
+        { f: 987.77, s: 0.5, d: 0.6 },
+        { f: 1174.66, s: 1.0, d: 0.7 },
+        { f: 1318.51, s: 1.5, d: 0.6 },
+        { f: 1174.66, s: 2.0, d: 0.8 },
+        { f: 987.77, s: 3.0, d: 0.7 },
+        { f: 880.00, s: 4.0, d: 0.6 },
+        { f: 987.77, s: 4.5, d: 0.6 },
+        { f: 1174.66, s: 5.0, d: 0.9 },
+        { f: 987.77, s: 6.0, d: 0.7 },
+        { f: 783.99, s: 7.0, d: 0.7 },
+        { f: 1046.50, s: 8.0, d: 0.6 },
+        { f: 1174.66, s: 8.5, d: 0.6 },
+        { f: 1318.51, s: 9.0, d: 0.9 },
+        { f: 1174.66, s: 10.0, d: 0.7 },
+        { f: 1046.50, s: 11.0, d: 0.7 },
+        { f: 987.77, s: 12.0, d: 0.6 },
+        { f: 880.00, s: 12.5, d: 0.6 },
+        { f: 783.99, s: 13.0, d: 0.9 },
+        { f: 880.00, s: 14.5, d: 0.9 }
       ];
 
       melody.forEach(note => {
@@ -1617,12 +1649,8 @@
     function startHolidaySoundtrack(withItsTimeIntro = true) {
       ensureAudioContext();
 
-      // If user uploaded their own Mariah Carey MP3/M4A file, play that!
       if (customAudioEl) {
-        customAudioEl.muted = isMuted;
-        customAudioEl.play().then(() => {
-          updateAudioUI(true);
-        }).catch(() => {});
+        playCustomItsTimeClip();
         return;
       }
 
@@ -1634,7 +1662,6 @@
       updateAudioUI(true);
 
       if (withItsTimeIntro) {
-        // Soaring "It's Time!" whistle note right as Scene 2 bursts open
         playItsTimeWhistle();
         setTimeout(() => {
           if (currentScene >= 2 && !customAudioEl) {
@@ -1653,9 +1680,15 @@
         clearInterval(loopIntervalId);
         loopIntervalId = null;
       }
+      if (customClipStopTimer) {
+        clearTimeout(customClipStopTimer);
+        customClipStopTimer = null;
+      }
       if (customAudioEl) {
         customAudioEl.pause();
-        customAudioEl.currentTime = 0;
+        if (customAudioEl.readyState >= 1) {
+          customAudioEl.currentTime = CUSTOM_CLIP_START_SEC > 0 ? CUSTOM_CLIP_START_SEC : 0;
+        }
       }
       updateAudioUI(false);
     }
@@ -1691,13 +1724,8 @@
         }
       });
 
-      // Trigger Scene-specific animations
       if (targetScene === 2) {
         startSnowfall();
-        if (!isMusicPlaying) {
-          startHolidaySoundtrack(true);
-        }
-        // Auto-advance to Scene 3 after joyful celebration
         sceneTimer = setTimeout(() => {
           if (currentScene === 2) goToScene(3);
         }, 3800);
@@ -1736,7 +1764,6 @@
     }
 
     function applyUnwrapPreview(progress) {
-      // Subtle real-time visual feedback on the bow & ribbons as you drag
       const bowScale = 1 + progress * 0.08;
       const bowRot = progress * -6;
       bowContainer.style.transform = `translate(-48%, -16%) scale(${bowScale}) rotate(${bowRot}deg)`;
@@ -1747,8 +1774,10 @@
       isUnwrapped = true;
       isDraggingSlider = false;
 
-      // Unlock Web Audio silently on this user gesture so Scene 2 plays automatically
       ensureAudioContext();
+      if (customAudioEl && !isMuted) {
+        playCustomItsTimeClip();
+      }
 
       const maxSlide = getMaxSlideDistance();
       currentSlideX = maxSlide;
@@ -1756,7 +1785,6 @@
       sliderThumb.style.transform = `translateX(${maxSlide}px)`;
       sliderTrack.setAttribute('aria-valuenow', '100');
 
-      // Fade out prompt & untie bow/ribbons
       unwrapPrompt.style.opacity = '0';
       unwrapPrompt.style.transform = 'translateY(10px)';
 
@@ -1773,12 +1801,10 @@
         ribbonV.style.opacity = '0';
       }, 160);
 
-      // Part the left & right wrapping paper halves
       setTimeout(() => {
         scenes[1].classList.add('unwrapped');
       }, 340);
 
-      // Transition smoothly into Scene 2 ("It's timeeeeeee" + Mariah Carey-inspired audio)
       setTimeout(() => {
         if (currentScene === 1) {
           goToScene(2);
@@ -1788,7 +1814,6 @@
 
     function handleSliderPointerDown(e) {
       if (isUnwrapped) return;
-      // Unlock audio context immediately on first pointer interaction
       ensureAudioContext();
 
       isDraggingSlider = true;
@@ -1819,7 +1844,6 @@
       sliderTrack.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
       applyUnwrapPreview(progress);
 
-      // Auto-trigger once dragged past 72%
       if (progress >= 0.72) {
         triggerUnwrapSequence();
       }
@@ -1832,11 +1856,9 @@
       const maxSlide = getMaxSlideDistance();
       const progress = currentSlideX / maxSlide;
 
-      // If user tapped/clicked (moved < 8px) OR dragged past 42%, complete unwrap smoothly!
       if (pointerMovedDistance < 8 || progress >= 0.42) {
         triggerUnwrapSequence();
       } else {
-        // Snap smoothly back to start
         currentSlideX = 0;
         sliderThumb.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
         sliderThumb.style.transform = 'translateX(0px)';
@@ -1847,7 +1869,6 @@
       }
     }
 
-    // Bind pointer, mouse, touch, and keyboard events so every device & browser works seamlessly
     sliderTrack.addEventListener('pointerdown', handleSliderPointerDown);
     window.addEventListener('pointermove', handleSliderPointerMove);
     window.addEventListener('pointerup', handleSliderPointerUp);
@@ -1949,7 +1970,7 @@
       document.body.classList.add('is-touch-device');
     }
 
-    let decorationProgress = 0; // 0 to 1
+    let decorationProgress = 0;
     let treeSwayAngle = 0;
     let treeSwayVelocity = 0;
     let lastShakeTimestamp = 0;
@@ -1964,7 +1985,6 @@
     let mouseReversalCount = 0;
     let mouseWiggleWindowStart = 0;
 
-    // Seeded pseudo-random helper so watercolor foliage blobs stay consistent across frames
     function createSeededRng(seed) {
       let s = seed % 2147483647;
       if (s <= 0) s += 2147483646;
@@ -1982,32 +2002,29 @@
       const treeHeight = baseY - topY;
       const maxHalfW = Math.min(w * 0.37, 168);
 
-      // 1. Watercolor foliage washes (ordered bottom-to-top so tree grows upward)
       const foliageBlobs = [];
       const watercolorGreens = [
-        { r: 30, g: 74, b: 56 },   // Deep pine shadow
-        { r: 44, g: 102, b: 78 },  // Rich evergreen
-        { r: 62, g: 125, b: 96 },  // Medium forest wash
-        { r: 85, g: 148, b: 118 }, // Soft sage-emerald
-        { r: 112, g: 168, b: 138 } // Translucent mint highlight
+        { r: 30, g: 74, b: 56 },
+        { r: 44, g: 102, b: 78 },
+        { r: 62, g: 125, b: 96 },
+        { r: 85, g: 148, b: 118 },
+        { r: 112, g: 168, b: 138 }
       ];
 
       const rowCount = 46;
       for (let row = 0; row <= rowCount; row++) {
-        const v = row / rowCount; // 0 = bottom boughs, 1 = top spire
+        const v = row / rowCount;
         const y = baseY - v * treeHeight;
-        // Organic tiered evergreen silhouette with slight irregular bough flare
         const tierWave = 1 + 0.11 * Math.sin(v * Math.PI * 11);
         const halfSpan = maxHalfW * Math.pow(1 - v, 0.88) * tierWave + (1 - v) * 8;
         const blobsInRow = Math.max(3, Math.round((1 - v) * 18 + 4));
 
         for (let b = 0; b < blobsInRow; b++) {
-          const t = blobsInRow === 1 ? 0 : (b / (blobsInRow - 1)) * 2 - 1; // -1 to 1
+          const t = blobsInRow === 1 ? 0 : (b / (blobsInRow - 1)) * 2 - 1;
           const x = cx + t * halfSpan + (rng() - 0.5) * 18 * (1 - v * 0.5);
           const by = y + (rng() - 0.5) * 14;
           const baseRadius = (13 + rng() * 16) * (1 - v * 0.52) + 4;
 
-          // Darker washes toward the interior & underside, lighter sage at outer tips
           const edgeFactor = Math.abs(t);
           let colorIdx = Math.floor(rng() * 3);
           if (edgeFactor > 0.65) colorIdx = 2 + Math.floor(rng() * 3);
@@ -2038,7 +2055,6 @@
         }
       }
 
-      // Delicate watercolor top spire twig
       const spireTips = [];
       for (let s = 0; s < 10; s++) {
         const sv = s / 10;
@@ -2049,10 +2065,7 @@
         });
       }
 
-      // 2. Ornaments matching the reference watercolor tree (appear progressively on shake!)
-      // Each item gets a threshold (0.04 -> 0.96) so shaking reveals them gradually wave by wave
       const rawDecorations = [
-        // Signature crimson ribbon bows (including the top bow from the reference image)
         { type: 'bow', rx: 0.00, v: 0.96, scale: 0.88, order: 0.06 },
         { type: 'bow', rx: -0.26, v: 0.78, scale: 0.92, order: 0.18 },
         { type: 'bow', rx: 0.28, v: 0.82, scale: 0.86, order: 0.26 },
@@ -2063,7 +2076,6 @@
         { type: 'bow', rx: -0.14, v: 0.24, scale: 1.04, order: 0.77 },
         { type: 'bow', rx: 0.66, v: 0.15, scale: 0.95, order: 0.88 },
 
-        // Hanging red watercolor baubles
         { type: 'redBauble', rx: -0.02, v: 0.88, r: 6.5, stringLen: 10, order: 0.10 },
         { type: 'redBauble', rx: -0.04, v: 0.72, r: 8.0, stringLen: 12, order: 0.22 },
         { type: 'redBauble', rx: -0.05, v: 0.49, r: 8.5, stringLen: 13, order: 0.40 },
@@ -2071,7 +2083,6 @@
         { type: 'redBauble', rx: -0.58, v: 0.06, r: 9.0, stringLen: 14, order: 0.73 },
         { type: 'redBauble', rx: 0.04, v: 0.08, r: 8.2, stringLen: 12, order: 0.84 },
 
-        // Hanging metallic gold watercolor baubles
         { type: 'goldBauble', rx: -0.07, v: 0.60, r: 8.2, stringLen: 12, order: 0.14 },
         { type: 'goldBauble', rx: -0.52, v: 0.46, r: 8.8, stringLen: 12, order: 0.30 },
         { type: 'goldBauble', rx: 0.14, v: 0.43, r: 8.6, stringLen: 13, order: 0.48 },
@@ -2094,7 +2105,6 @@
         };
       });
 
-      // Tiny crimson holly berries & cream/gold paint splatters scattered across boughs
       const splatters = [];
       for (let i = 0; i < 68; i++) {
         const v = 0.05 + rng() * 0.9;
@@ -2147,7 +2157,6 @@
       return cache;
     }
 
-    // Paints a hand-crafted watercolor red ribbon bow
     function drawWatercolorBow(ctx, x, y, scale, reveal) {
       if (reveal <= 0.01) return;
       const bounce = reveal < 1
@@ -2158,14 +2167,12 @@
       ctx.scale(scale * bounce, scale * bounce);
       ctx.globalAlpha = Math.min(1, reveal * 1.3);
 
-      // Soft watercolor bleed halo behind bow
       ctx.fillStyle = 'rgba(185, 22, 34, 0.22)';
       ctx.beginPath();
       ctx.ellipse(-8, -2, 12, 8, -0.25, 0, Math.PI * 2);
       ctx.ellipse(8, -2, 12, 8, 0.25, 0, Math.PI * 2);
       ctx.fill();
 
-      // Left & right hanging ribbon tails
       ctx.fillStyle = '#b81420';
       ctx.beginPath();
       ctx.moveTo(-2, 2);
@@ -2184,7 +2191,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Left & right bow loops (layered translucent strokes for watercolor look)
       ctx.fillStyle = '#cf1926';
       ctx.beginPath();
       ctx.moveTo(0, 0);
@@ -2200,20 +2206,17 @@
       ctx.closePath();
       ctx.fill();
 
-      // Deeper crimson fold shadows inside the loops
       ctx.fillStyle = 'rgba(122, 8, 16, 0.55)';
       ctx.beginPath();
       ctx.ellipse(-9, -1, 6, 2.5, -0.2, 0, Math.PI * 2);
       ctx.ellipse(9, -1, 6, 2.5, 0.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Center knot
       ctx.fillStyle = '#a30f1a';
       ctx.beginPath();
       ctx.roundRect(-3.2, -3.2, 6.4, 6.4, 2.2);
       ctx.fill();
 
-      // Wet watercolor highlight
       ctx.fillStyle = 'rgba(255, 195, 200, 0.45)';
       ctx.beginPath();
       ctx.arc(-9, -3.5, 2.1, 0, Math.PI * 2);
@@ -2223,7 +2226,6 @@
       ctx.restore();
     }
 
-    // Paints a hanging red or metallic gold watercolor ornament bauble
     function drawWatercolorBauble(ctx, x, y, r, stringLen, isGold, reveal, swayAngle) {
       if (reveal <= 0.01) return;
       const bounce = reveal < 1
@@ -2235,7 +2237,6 @@
       ctx.rotate(swayAngle * 1.45);
       ctx.globalAlpha = Math.min(1, reveal * 1.35);
 
-      // Delicate gold hanging thread
       ctx.strokeStyle = 'rgba(155, 128, 72, 0.65)';
       ctx.lineWidth = 0.85;
       ctx.beginPath();
@@ -2246,11 +2247,9 @@
       ctx.translate(0, stringLen + r * 0.85);
       ctx.scale(bounce, bounce);
 
-      // Cap
       ctx.fillStyle = '#8c6d2e';
       ctx.fillRect(-2, -r - 2, 4, 2.5);
 
-      // Watercolor base wash
       const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.32, r * 0.1, 0, 0, r * 1.15);
       if (isGold) {
         grad.addColorStop(0, '#fff3b8');
@@ -2269,13 +2268,11 @@
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.fill();
 
-      // Organic watercolor pigment edge texture
       ctx.fillStyle = isGold ? 'rgba(138, 92, 14, 0.25)' : 'rgba(98, 4, 10, 0.25)';
       ctx.beginPath();
       ctx.arc(r * 0.22, r * 0.24, r * 0.68, 0, Math.PI * 2);
       ctx.fill();
 
-      // Crisp specular highlight
       ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
       ctx.beginPath();
       ctx.ellipse(-r * 0.32, -r * 0.32, r * 0.26, r * 0.16, -0.6, 0, Math.PI * 2);
@@ -2290,25 +2287,21 @@
       if (now - lastShakeTimestamp < 190) return;
       lastShakeTimestamp = now;
 
-      // Impart lively physical branch sway
       const dir = (Math.random() > 0.5 ? 1 : -1);
       treeSwayVelocity += dir * (0.065 * strength);
       if (!treeAnimId && treeFrameRenderer) {
         treeAnimId = requestAnimationFrame(treeFrameRenderer);
       }
 
-      // Wiggle the top prompt banner
       shakeBanner.classList.remove('wiggling');
       void shakeBanner.offsetWidth;
       shakeBanner.classList.add('wiggling');
 
-      // Advance decoration progress in smooth steps (~4-5 shakes to fully decorate)
       const prevProgress = decorationProgress;
       decorationProgress = Math.min(1, decorationProgress + 0.22 * strength);
       const pct = Math.round(decorationProgress * 100);
       shakeProgressFill.style.width = `${pct}%`;
 
-      // Play magical bell chime sparkle as new ornaments bloom
       if (!isMuted && decorationProgress > prevProgress) {
         ensureAudioContext();
         const t = audioCtx.currentTime;
@@ -2341,7 +2334,6 @@
 
     function handleManualShakeClick(e) {
       if (e) e.stopPropagation();
-      // Request iOS 13+ DeviceMotion permission on user tap if supported
       if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
         DeviceMotionEvent.requestPermission().catch(() => {});
       }
@@ -2352,19 +2344,16 @@
       if (motionListenerAttached) return;
       motionListenerAttached = true;
 
-      // 1. Mobile Accelerometer Shake Detection
       window.addEventListener('devicemotion', (event) => {
         if (currentScene !== 3) return;
         const acc = event.accelerationIncludingGravity || event.acceleration;
         if (!acc) return;
         const magnitude = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
-        // Standard gravity is ~9.8; shaking spikes above ~17.5
         if (magnitude > 17.5) {
           applyShakeImpulse(1.15);
         }
       });
 
-      // 2. Desktop / Pointer Rapid Wiggle Shake Detection
       window.addEventListener('pointermove', (event) => {
         if (currentScene !== 3) return;
         const now = performance.now();
@@ -2392,7 +2381,6 @@
         }
       });
 
-      // 3. Tapping/clicking anywhere on the watercolor tree canvas also shakes it
       treeCanvas.addEventListener('click', () => {
         if (currentScene === 3) {
           applyShakeImpulse(1.0);
@@ -2429,7 +2417,6 @@
       treeFrameRenderer = null;
       setupShakeSensors();
 
-      // Reset Scene 3 state so the tree always starts bare!
       decorationProgress = 0;
       treeSwayAngle = 0;
       treeSwayVelocity = 0;
@@ -2452,7 +2439,7 @@
 
       resizeWatercolorTreeCanvas();
 
-      const growDuration = 2100; // Bare watercolor tree grows upward in 2.1s
+      const growDuration = 2100;
       const startTime = performance.now();
       let shakePromptShown = false;
 
@@ -2461,13 +2448,11 @@
         const growT = Math.min(1, elapsed / growDuration);
         const easedGrow = 1 - Math.pow(1 - growT, 2.4);
 
-        // Reveal the top "Shake" prompt once the bare tree has grown
         if (growT >= 0.85 && !shakePromptShown) {
           shakePromptShown = true;
           shakeBanner.classList.add('visible');
         }
 
-        // Spring-damped pendulum physics for tree sway when shaken
         const springK = 0.045;
         const damping = 0.90;
         treeSwayVelocity += -springK * treeSwayAngle;
@@ -2478,7 +2463,6 @@
 
         const { cx, baseY, maxHalfW, spireTips, decorations, splatters } = watercolorTreeData;
 
-        // 1. Soft watercolor shadow wash beneath the tree base
         const shadowAlpha = Math.min(1, easedGrow * 1.8);
         treeCtx.save();
         treeCtx.globalAlpha = shadowAlpha;
@@ -2491,7 +2475,6 @@
         treeCtx.ellipse(cx, baseY + 12, maxHalfW * 1.12, 16, 0, 0, Math.PI * 2);
         treeCtx.fill();
 
-        // Dark watercolor trunk
         if (easedGrow > 0.04) {
           treeCtx.fillStyle = '#1b3328';
           treeCtx.beginPath();
@@ -2504,7 +2487,6 @@
         }
         treeCtx.restore();
 
-        // Draw the costly watercolor washes from a pre-rendered layer.
         treeCtx.save();
         treeCtx.translate(cx, baseY);
         treeCtx.rotate(treeSwayAngle);
@@ -2513,13 +2495,11 @@
         treeCtx.drawImage(watercolorFoliageCanvas, 0, 0, treeCanvasWidth, treeCanvasHeight);
         treeCtx.restore();
 
-        // Apply gentle pivot sway to the spire and decorations.
         treeCtx.save();
         treeCtx.translate(cx, baseY);
         treeCtx.rotate(treeSwayAngle);
         treeCtx.translate(-cx, -baseY);
 
-        // Delicate watercolor spire tip at top
         if (easedGrow > 0.92) {
           const spireAlpha = (easedGrow - 0.92) / 0.08;
           treeCtx.fillStyle = `rgba(56, 114, 88, ${0.42 * spireAlpha})`;
@@ -2530,7 +2510,6 @@
           });
         }
 
-        // 3. Gradually revealed Watercolor Splatters & Berries (only appear as user shakes!)
         if (decorationProgress > 0) {
           for (let i = 0; i < splatters.length; i++) {
             const sp = splatters[i];
@@ -2551,7 +2530,6 @@
             treeCtx.restore();
           }
 
-          // 4. Gradually revealed Ribbon Bows & Hanging Watercolor Ornaments
           for (let i = 0; i < decorations.length; i++) {
             const dec = decorations[i];
             if (decorationProgress < dec.order) continue;
@@ -2638,7 +2616,6 @@
       const absY = Math.abs(dy);
       const elapsed = performance.now() - touchStartTime;
 
-      // Ignore slow drags or tiny taps
       if (elapsed > 900 || Math.max(absX, absY) < 48) return;
 
       const isSwipeLeft = absX > absY && dx < -48;
@@ -2647,7 +2624,6 @@
       if (currentScene === 2 && (isSwipeLeft || isSwipeUp)) {
         goToScene(3);
       } else if (currentScene === 3 && (isSwipeLeft || isSwipeUp)) {
-        // Advance cleanly to the heartfelt letter
         goToScene(4);
       }
     }
@@ -2675,7 +2651,6 @@
 
       stopHolidaySoundtrack();
 
-      // Reset Scene 1 wrap & ribbons
       isUnwrapped = false;
       currentSlideX = 0;
       sliderThumb.style.transition = 'none';
@@ -2699,7 +2674,6 @@
 
       scenes[1].classList.remove('unwrapped');
 
-      // Force reflow before re-enabling transitions
       void scenes[1].offsetWidth;
       bowContainer.style.transition = 'transform 0.85s cubic-bezier(0.5, -0.15, 0.2, 1), opacity 0.6s ease';
       ribbonH.style.transition = 'transform 0.95s cubic-bezier(0.6, -0.1, 0.3, 1), opacity 0.7s ease';
@@ -2708,7 +2682,6 @@
       goToScene(1);
     }
 
-    // Handle responsive window resize across mobile, tablet & desktop
     window.addEventListener('resize', () => {
       if (currentScene === 2) initSnowflakes();
       if (currentScene === 3) {
@@ -2716,6 +2689,8 @@
         requestTreeRender();
       }
     });
+
+    loadDefaultAudioTrack();
   </script>
 </body>
 </html>
